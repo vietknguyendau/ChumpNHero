@@ -546,6 +546,7 @@ nav.bnav .ldot{position:absolute;top:-1px;right:-9px;width:7px;height:7px;border
 .tcnums b.sl{color:var(--teal)}
 .tcnums small{font-size:.72rem;color:var(--muted)}
 .thist{margin:8px 0;font-size:.9rem}
+.tnm{display:flex;flex-direction:column;gap:6px}
 </style>
 </head>
 <body>
@@ -1463,16 +1464,18 @@ function celebrate(lines){
 // Grown-up cheers: a quick confetti burst and banner that never blocks the next tap.
 
 // ---- Tonight's teams (2v2, 2v3, custom). Each game compares the average per bowler of score + handicap.
-function teamTable(teams,scoreOf,hdOf){
+function teamTable(teams,scoreOf,hdOf,mode){
+  mode=mode||'hdcp';
   return teams.map(t=>{
+    const bonus=mode==='custom'?(+t.bonus||0):0;
     const games=[];let series=0,anyG=false;
     for(let g=0;g<S.games;g++){
       let pins=0,hc=0,n=0,done=true;
-      t.ids.forEach(id=>{const x=scoreOf(id,g);if(!x)return;pins+=x.v;hc+=hdOf(id)||0;n++;if(!x.complete)done=false});
-      const avg=n?(pins+hc)/n:null;if(avg!==null){series+=avg;anyG=true}
+      t.ids.forEach(id=>{const x=scoreOf(id,g);if(!x)return;pins+=x.v;if(mode==='hdcp')hc+=hdOf(id)||0;n++;if(!x.complete)done=false});
+      const avg=n?(pins+hc)/n+bonus:null;if(avg!==null){series+=avg;anyG=true}
       games.push({pins,hc,n,avg,done:n>0&&done});
     }
-    return {name:t.name,ids:t.ids,games,series:anyG?series:null};
+    return {name:t.name,ids:t.ids,games,series:anyG?series:null,bonus};
   });
 }
 const r1=v=>v===null?'–':(Math.round(v*10)/10).toLocaleString(undefined,{maximumFractionDigits:1});
@@ -1481,25 +1484,27 @@ let teamN=2;
 function teamsBlock(){
   const L=S.live,lu=LU(),teams=Array.isArray(L.teams)?L.teams:[];
   if(lu.length<2)return '';
-  const N=teams.length||teamN,of=id=>teams.findIndex(t=>t.ids.includes(id));
+  const N=teams.length||teamN,of=id=>teams.findIndex(t=>t.ids.includes(id)),mode=L.teamMode||'hdcp';
   let h=`<details class="lanesbox" id="teamsBox" ${openNotes.teams?'open':''}><summary>Teams tonight<span class="nsum">${teams.length?teams.map(t=>esc(t.name)+' ('+t.ids.length+')').join(' vs '):'Split into 2v2, 2v3 or custom teams'}</span></summary>`;
   h+=`<div class="row" style="gap:8px;margin:10px 0;flex-wrap:wrap;align-items:center"><span class="muted">Teams:</span><div class="seg" role="group" aria-label="Number of teams">${[2,3,4].filter(k=>k<=lu.length).map(k=>`<button data-tn="${k}" aria-pressed="${N===k}">${k}</button>`).join('')}</div><button class="btn ghost" data-teven="1" style="padding:8px 12px">Make even teams</button>${teams.length?'<button class="linkbtn" data-tclear="1">Clear</button>':''}</div>`;
-  h+=`<div class="tassign">${lu.map(b=>{const k=of(b.id),hd=hdNow(b.id);return `<div class="tarow"><span><b>${esc(b.name)}</b> <small class="muted">${hd===null?'no hdcp':'hdcp '+hd}</small></span><span class="tbtns">${Array.from({length:N},(_,i)=>`<button data-tset="${b.id}" data-ti="${i}" aria-pressed="${k===i}" aria-label="${esc(b.name)} to ${esc((teams[i]&&teams[i].name)||'Team '+(i+1))}">${i+1}</button>`).join('')}</span></div>`}).join('')}</div>`;
+  h+=`<div class="tassign">${lu.map(b=>{const k=of(b.id),hd=hdNow(b.id);return `<div class="tarow"><span><b>${esc(b.name)}</b> ${mode==='hdcp'?`<small class="muted">${hd===null?'no hdcp':'hdcp '+hd}</small>`:''}</span><span class="tbtns">${Array.from({length:N},(_,i)=>`<button data-tset="${b.id}" data-ti="${i}" aria-pressed="${k===i}" aria-label="${esc(b.name)} to ${esc((teams[i]&&teams[i].name)||'Team '+(i+1))}">${i+1}</button>`).join('')}</span></div>`}).join('')}</div>`;
   if(teams.length>1){
-    h+=`<div class="tnames">${teams.map((t,i)=>`<label class="field">Team ${i+1} name<input type="text" maxlength="20" data-tname="${i}" value="${esc(t.name)}"></label>`).join('')}</div>`;
-    const rows=teamTable(teams,gameScore,hdNow),gl=leaders(rows,r=>r.games[lg].avg),sl=leaders(rows,r=>r.series);
+    h+=`<div class="row" style="gap:8px;margin:12px 0 4px;align-items:center;flex-wrap:wrap"><span class="muted">Scoring:</span><div class="seg" role="group" aria-label="Team scoring">${[['hdcp','Handicap'],['scratch','Scratch'],['custom','Custom pins']].map(([k,l])=>`<button data-tmode="${k}" aria-pressed="${mode===k}">${l}</button>`).join('')}</div></div>`;
+    h+=`<div class="tnames">${teams.map((t,i)=>`<div class="tnm"><label class="field">Team ${i+1} name<input type="text" maxlength="20" data-tname="${i}" value="${esc(t.name)}"></label>${mode==='custom'?`<label class="field">Pins per game<input type="number" inputmode="numeric" min="0" max="300" data-tbonus="${i}" value="${+t.bonus||0}"></label>`:''}</div>`).join('')}</div>`;
+    const rows=teamTable(teams,gameScore,hdNow,mode),gl=leaders(rows,r=>r.games[lg].avg),sl=leaders(rows,r=>r.series);
     h+=`<div class="tboard">${rows.map(r=>{const G=r.games[lg];return `<div class="tcard${gl.has(r.name)&&G.avg!==null?' lead':''}"><div class="tchead"><b>${esc(r.name)}</b><small>${r.ids.map(id=>esc(nameOf(id))).join(', ')||'No bowlers yet'}</small></div>
-      <div class="tcnums"><div><span>Game ${lg+1}</span><b>${r1(G.avg)}</b><small>${G.n?`${G.pins} + ${G.hc} hdcp, ${G.n} bowler${G.n===1?'':'s'}${G.done?'':' · in progress'}`:'No scores yet'}</small></div><div><span>Series</span><b${sl.has(r.name)&&r.series!==null?' class="sl"':''}>${r1(r.series)}</b><small>sum of game averages</small></div></div></div>`}).join('')}</div>
-      <p class="hint">Each game compares the average per bowler of score plus handicap, so uneven teams (like 2 vs 3) are fair. Just for fun: no jar, no league effect.</p>`;
+      <div class="tcnums"><div><span>Game ${lg+1}</span><b>${r1(G.avg)}</b><small>${G.n?`${G.pins}${mode==='hdcp'?` + ${G.hc} hdcp`:''}, ${G.n} bowler${G.n===1?'':'s'}${r.bonus?`, +${r.bonus} pins`:''}${G.done?'':' · in progress'}`:'No scores yet'}</small></div><div><span>Series</span><b${sl.has(r.name)&&r.series!==null?' class="sl"':''}>${r1(r.series)}</b><small>sum of game averages</small></div></div></div>`}).join('')}</div>
+      <p class="hint">Each game compares the average per bowler${mode==='hdcp'?' of score plus handicap':mode==='custom'?', plus the pins you gave each team':' (scratch)'}, so uneven teams (like 2 vs 3) are fair. Just for fun: no jar, no league effect.</p>`;
   }
   return h+'</details>';
 }
 function teamsHistory(n){
   if(!Array.isArray(n.teams)||n.teams.length<2)return '';
-  const rows=teamTable(n.teams,(id,g)=>{const a=(n.scores||{})[id];const v=a&&a[g];return typeof v==='number'?{v,complete:true}:null},id=>hdcpOf(avgOf(id,n).avg));
+  const rows=teamTable(n.teams,(id,g)=>{const a=(n.scores||{})[id];const v=a&&a[g];return typeof v==='number'?{v,complete:true}:null},id=>hdcpOf(avgOf(id,n).avg),n.teamMode);
   const parts=[];for(let g=0;g<S.games;g++){const w=leaders(rows,r=>r.games[g].avg);if(w.size&&rows.some(r=>r.games[g].avg!==null))parts.push(`G${g+1}: ${[...w].map(esc).join(' & ')}`)}
   const sw=leaders(rows,r=>r.series);
-  return `<div class="thist"><b>Teams:</b> ${rows.map(r=>`${esc(r.name)} (${r.ids.map(id=>esc(nameOf(id))).join(', ')})`).join(' vs ')}<br><span class="muted">${parts.join(' · ')}${sw.size?` · Series: <b>${[...sw].map(esc).join(' & ')}</b>`:''}</span></div>`;
+  const how={hdcp:'with handicap',scratch:'scratch',custom:'custom pins'}[n.teamMode||'hdcp'];
+  return `<div class="thist"><b>Teams</b> <span class="muted">(${how})</span>: ${rows.map(r=>`${esc(r.name)} (${r.ids.map(id=>esc(nameOf(id))).join(', ')}${r.bonus?`, +${r.bonus}`:''})`).join(' vs ')}<br><span class="muted">${parts.join(' · ')}${sw.size?` · Series: <b>${[...sw].map(esc).join(' & ')}</b>`:''}</span></div>`;
 }
 function burst(title,sub,big){
   const old=document.getElementById('burst');if(old)old.remove();
@@ -2034,8 +2039,8 @@ function wire(){
     lg=0;padFor=null;autoOpened=false;act({action:'startNight',kind:startKind,date:$('liveDate').value||today(),lineup:[...pick]},startKind==='practice'?'Practice started':'League night started. Good luck!').then(ok=>{if(ok)pick=null});
   };
 
-  const pushTeams=(teams)=>act({action:'setTeams',teams});
-  const curTeams=()=>((S.live&&S.live.teams)||[]).map(t=>({name:t.name,ids:t.ids.slice()}));
+  const pushTeams=(teams,mode)=>act({action:'setTeams',teams,mode:mode||(S.live&&S.live.teamMode)||'hdcp'});
+  const curTeams=()=>((S.live&&S.live.teams)||[]).map(t=>({name:t.name,ids:t.ids.slice(),bonus:+t.bonus||0}));
   all('[data-tn]',b=>b.onclick=()=>{teamN=+b.dataset.tn;const t=curTeams();if(!t.length){render();return}
     const lu=LU().map(x=>x.id);const nt=Array.from({length:teamN},(_,i)=>({name:(t[i]&&t[i].name)||'Team '+(i+1),ids:[]}));
     t.forEach((tm,i)=>tm.ids.forEach(id=>nt[Math.min(i,teamN-1)].ids.push(id)));pushTeams(nt)});
@@ -2044,6 +2049,8 @@ function wire(){
     const nt=Array.from({length:N},(_,i)=>({name:(old[i]&&old[i].name)||'Team '+(i+1),ids:[]}));
     lu.forEach((id,i)=>{const r=Math.floor(i/N),k=i%N;nt[r%2?N-1-k:k].ids.push(id)});pushTeams(nt).then(()=>{openNotes.teams=true})});
   all('[data-tclear]',b=>b.onclick=()=>pushTeams([]));
+  all('[data-tmode]',b=>b.onclick=()=>pushTeams(curTeams(),b.dataset.tmode));
+  all('[data-tbonus]',i=>i.onchange=()=>{const t=curTeams(),k=+i.dataset.tbonus;if(t[k]){t[k].bonus=Math.max(0,Math.min(300,Math.round(+i.value||0)));pushTeams(t)}});
   all('[data-tset]',b=>b.onclick=()=>{const id=b.dataset.tset,i=+b.dataset.ti,N=(S.live.teams&&S.live.teams.length)||teamN;
     let t=curTeams();if(!t.length)t=Array.from({length:N},(_,k)=>({name:'Team '+(k+1),ids:[]}));
     t.forEach(tm=>tm.ids=tm.ids.filter(x=>x!==id));t[i].ids.push(id);pushTeams(t)});
