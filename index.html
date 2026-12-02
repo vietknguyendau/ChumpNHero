@@ -516,6 +516,8 @@ nav.bnav .ldot{position:absolute;top:-1px;right:-9px;width:7px;height:7px;border
 .jartog small{color:var(--muted);font-size:.82rem}
 .jarbody{margin-top:4px}
 .kseg{margin:10px 0}
+.ptag{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:.75rem}
+.kindseg{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}
 </style>
 </head>
 <body>
@@ -552,7 +554,7 @@ const VIEWS=['tonight','standings','stats','jar','history','team'];
 let view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'tonight';
 let loaded=false,loadError=false,busy=false,draft=null,quickOpen=false,editJar=false,newFine=true;
 let lg=0,sel=null,padFor=null,ov={},ver=0,flushing=false,flushT=null,pendingJar=[],removedJar={};
-let kidDeck=(()=>{try{return localStorage.getItem('pc-kiddeck')!=='0'}catch(e){return true}})(),jarOpen=new Set((()=>{try{return JSON.parse(localStorage.getItem('pc-jaropen')||'[]')}catch(e){return []}})()),autoOpened=false,pendingJump=null,auto=true,showScores=false,deck=false,deckUp=new Set(),openNotes={},statsFor=null;
+let startKind='league',kidDeck=(()=>{try{return localStorage.getItem('pc-kiddeck')!=='0'}catch(e){return true}})(),jarOpen=new Set((()=>{try{return JSON.parse(localStorage.getItem('pc-jaropen')||'[]')}catch(e){return []}})()),autoOpened=false,pendingJump=null,auto=true,showScores=false,deck=false,deckUp=new Set(),openNotes={},statsFor=null;
 try{auto=localStorage.getItem('pc-auto')!=='0';showScores=localStorage.getItem('ch-scores')==='1';deck=localStorage.getItem('ch-deck')==='1'}catch(e){}
 const root=document.getElementById('root');
 const ICON={home:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>`,live:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>`,stats:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M7 16V9M12 16V4M17 16v-5"/></svg>`,jar:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8M9 3v3L6.5 9.5V19a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2V9.5L15 6V3"/><path d="M9.5 14h5"/></svg>`,team:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>`,sun:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`,moon:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>`,auto:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>`};
@@ -810,7 +812,7 @@ function roll(n,mask,mk){
   const fresh=autoJar(r,L,M).slice(before).filter(e=>amt(e.k)>0||(e.k==='bigSplitConv'&&S.bigSplitPot));
   const done=scoreGame(r);
   if(done.complete&&done.total>=bigGame()&&amt('game200')>0)fresh.push({k:'game200'});
-  if(fresh.length&&!S.kidsMode)toast(fresh.map(e=>{const R=ruleOf(e.k);return `${R.short}! ${R.fine?'Pay':'Collect'} ${e.k==='bigSplitConv'&&S.bigSplitPot?'the jar':money(amt(e.k))}`}).join('  ·  ')+' (auto)');
+  if(fresh.length&&!S.kidsMode&&!isPractice())toast(fresh.map(e=>{const R=ruleOf(e.k);return `${R.short}! ${R.fine?'Pay':'Collect'} ${e.k==='bigSplitConv'&&S.bigSplitPot?'the jar':money(amt(e.k))}`}).join('  ·  ')+' (auto)');
   const after=nextBall(r);
   if(auto&&(after.done||after.frame!==nb.frame)){advance();render();const c=$('card-'+sel);if(c)c.scrollIntoView({behavior:'smooth',block:'start'});return}
   render();
@@ -1165,7 +1167,7 @@ const H=()=>Object.assign({basis:200,pct:90,asOf:'',useForCH:false},S.hdcp||{});
 let importMsg='',importMiss=[];
 function avgOf(id,before){
   const h=H(),b=S.bowlers.find(x=>x.id===id)||{};let pins=+b.sheetPins||0,games=+b.sheetGames||0;
-  S.nights.forEach(n=>{
+  LN().forEach(n=>{
     if(h.asOf&&n.date<=h.asOf)return;
     if(before&&!(n.date<before.date||(n.date===before.date&&n.created<before.created)))return;
     const a=n.scores&&n.scores[id];if(a)a.forEach(v=>{if(typeof v==='number'){pins+=v;games++}});
@@ -1176,7 +1178,7 @@ function avgOf(id,before){
 function timeline(id){
   const h=H();let snaps=(S.hdcpHistory||[]).slice();
   if(!snaps.length&&h.asOf){const b=S.bowlers.find(x=>x.id===id);if(b&&b.sheetGames)snaps=[{asOf:h.asOf,b:{[id]:[+b.sheetPins||0,+b.sheetGames]}}]}
-  const ev=snaps.map(x=>({t:'s',date:x.asOf,ord:1,x})).concat(S.nights.map(n=>({t:'n',date:n.date,ord:0,created:n.created,n})));
+  const ev=snaps.map(x=>({t:'s',date:x.asOf,ord:1,x})).concat(LN().map(n=>({t:'n',date:n.date,ord:0,created:n.created,n})));
   ev.sort((a,b)=>a.date.localeCompare(b.date)||a.ord-b.ord||(a.created||0)-(b.created||0));
   const pts=[];let pins=null,games=0;
   ev.forEach(e=>{
@@ -1479,9 +1481,12 @@ function judge(night){
   }
   return out;
 }
+// League nights only: practice counts toward Stats and personal bests, never averages, handicap, Hero & Chump or the jar.
+const LN=()=>S.nights.filter(n=>n.kind!=='practice');
+const isPractice=()=>!!(S.live&&S.live.kind==='practice');
 function standings(){
   const t={};S.bowlers.forEach(b=>t[b.id]={id:b.id,name:b.name,h:0,c:0,games:0,pins:0,high:0});
-  S.nights.forEach(n=>{
+  LN().forEach(n=>{
     Object.keys(n.scores).forEach(id=>{if(!t[id])return;n.scores[id].forEach(v=>{if(typeof v==='number'){t[id].games++;t[id].pins+=v;if(v>t[id].high)t[id].high=v}})});
     judge(n).forEach(j=>{if(!j)return;j.heroes.forEach(id=>{if(t[id])t[id].h++});j.chumps.forEach(id=>{if(t[id])t[id].c++})});
   });
@@ -1514,8 +1519,8 @@ function render(){
   root.innerHTML=h;wire();
 }
 function spotlight(){
-  if(!S.nights.length)return '';
-  const last=S.nights.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created)[0];
+  if(!LN().length)return '';
+  const last=LN().slice().sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created)[0];
   const j=judge(last),h={},c={};
   j.forEach(x=>{if(!x)return;x.heroes.forEach(id=>h[id]=(h[id]||0)+1);x.chumps.forEach(id=>c[id]=(c[id]||0)+1)});
   const top=o=>{const ks=Object.keys(o);if(!ks.length)return null;const m=Math.max(...ks.map(k=>o[k]));return {ids:ks.filter(k=>o[k]===m),n:m}};
@@ -1533,7 +1538,7 @@ function vTonight(){
   return spotlight()+lastWeekCard()+`<h2 style="margin-top:4px">Tonight</h2><div class="lane"><p style="margin:0 0 4px"><b>Who’s bowling, in order</b> <span class="muted">${pick.size} of ${S.bowlers.length}</span></p>
   ${dragList([...pick],'pick')}
   <div class="row" style="gap:16px;margin:8px 0 14px"><button class="linkbtn" data-pickall="1">Everyone</button>${lastIds.length?`<button class="linkbtn" data-picklast="1">Same as last night (${lastIds.length})</button>`:''}</div>
-  <p style="margin:0 0 12px" class="muted">Everyone picked gets fine and bounty buttons. Anyone on the team can tap them from their own phone.</p><div class="row" style="align-items:flex-end"><label class="field" style="flex:1;min-width:150px">Date<input type="date" id="liveDate" value="${today()}"></label><button class="btn" id="startLive">Start night</button></div></div>`+
+  <p style="margin:0 0 12px" class="muted">Everyone picked gets fine and bounty buttons. Anyone on the team can tap them from their own phone.</p><div class="row" style="align-items:flex-end"><label class="field" style="flex:1;min-width:150px">Date<input type="date" id="liveDate" value="${today()}"></label></div><div class="seg kindseg" role="group" aria-label="Kind of night"><button data-kind="league" aria-pressed="${startKind==='league'}">${S.kidsMode?'League':'League night'}</button><button data-kind="practice" aria-pressed="${startKind==='practice'}">Practice</button></div><p class="hint" style="margin:6px 0 10px">${startKind==='practice'?'Practice counts toward Stats and personal bests only: no jar, no averages, handicap or '+(S.kidsMode?'Stars':'Hero &amp; Chump')+'.':'Counts toward averages, handicap, '+(S.kidsMode?'Stars':'Hero &amp; Chump'+(S.kidsMode?'':' and the jar'))+'.'}</p><button class="btn" id="startLive" style="width:100%">${startKind==='practice'?'Start practice':'Start league night'}</button></div>`+
     `<details class="quick" id="quick" ${quickOpen||draft?'open':''}><summary>Logging scores from a past night? Enter totals</summary>${totalsForm()}</details>`;
 }
 function totalsForm(){
@@ -1606,7 +1611,7 @@ function card(b){
   let jh='';
   jh+=`<div class="jrow"><span class="jt">Fines</span><div class="jbs">${activeF.map(chip).join('')||'<span class="muted">All fines are off</span>'}</div></div>`;
   jh+=`<div class="jrow"><span class="jt">Bounties</span><div class="jbs">${activeB.map(chip).join('')||'<span class="muted">All bounties are off</span>'}</div></div>`;
-  if(!S.kidsMode||S.kidsJar){const open=jarOpen.has(b.id),n=evs.length;
+  if((!S.kidsMode||S.kidsJar)&&!isPractice()){const open=jarOpen.has(b.id),n=evs.length;
     h+=`<button class="jartog" data-jartog="${b.id}" aria-expanded="${open}"><span><b>Fines &amp; bounties</b><small>${n?`${n} tonight · ${smoney(J.net)}`:'None yet tonight'}</small></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${open?'m6 15 6-6 6 6':'m6 9 6 6 6-6'}"/></svg></button>`;
     if(open)h+=`<div class="jarbody">${jh}</div>`}
   if(!showScores){}
@@ -1731,7 +1736,7 @@ function vLive(){
   sel=padFor;
   const bal=jarBalance();
   if(S.kidsMode){showScores=true;deck=false}
-  let h=`<div class="livebar"><div><div class="muted" style="font-size:.85rem">Bowling now</div><div class="date">${esc(fmtDate(L.date))}</div></div>${S.kidsMode?'':`<div class="jarnow"><span>${bal<0?'Jar is short':'Jar now'}</span><b class="${bal<0?'neg':''}">${money(bal)}</b></div>`}</div>`;
+  let h=`<div class="livebar"><div><div class="muted" style="font-size:.85rem">${isPractice()?'<span class="ptag">Practice</span>':'League night'}</div><div class="date">${esc(fmtDate(L.date))}</div></div>${S.kidsMode||isPractice()?(isPractice()?'<div class="jarnow"><span>Practice</span><b style="font-size:.95rem;color:var(--muted)">No jar, no averages</b></div>':''):`<div class="jarnow"><span>${bal<0?'Jar is short':'Jar now'}</span><b class="${bal<0?'neg':''}">${money(bal)}</b></div>`}</div>`;
   h+='<div class="gtabs" role="tablist" aria-label="Current game">'+Array.from({length:S.games},(_,g)=>`<button role="tab" data-g="${g}" aria-selected="${g===lg}">Game ${g+1}${showScores?`<small>Team ${teamGame(g)}</small>`:''}</button>`).join('')+'</div>';
   if(S.kidsMode){
     h+=lineupBlock()+kidsStage()+kidsBoard();
@@ -1753,7 +1758,7 @@ function vLive(){
       return `<button class="jump${padFor===b.id?' on':''}" data-jump="${b.id}"${padFor===b.id?' aria-current="true"':''}>${up?'<i class="updot" aria-label="up now"></i>':''}<b>${esc(b.name)}</b>${x?`<small>${x.v}${x.complete?' final':' · F'+(nextBall(getRolls(b.id,lg)).frame+1)}</small>`:''}</button>`}).join('')+'</nav>'}
   h+=LU().map(card).join('');
   h+=pokerPanel();
-  h+=liveLog();
+  if(!isPractice())h+=liveLog();
   h+=board();
   h+=`<div class="row" style="margin-top:18px;justify-content:space-between"><button class="btn" id="finishLive">Finish night</button><button class="linkbtn danger" id="cancelLive">Discard this night</button></div>`;
   return h;
@@ -1768,7 +1773,7 @@ function mostImproved(n){
 const AWARD_DEF={heroes:'Most Heroes',chumps:'Most Chumps',g200:'Most 200 games',jar:'Biggest jar earner'};
 const awardName=k=>((S.awardNames||{})[k]||'').trim()||AWARD_DEF[k];
 function awardsHtml(rows){
-  const big=+(S.bigGame||200),g200={};S.nights.forEach(n=>Object.keys(n.scores).forEach(id=>(n.scores[id]||[]).forEach(v=>{if(typeof v==='number'&&v>=big)g200[id]=(g200[id]||0)+1})));
+  const big=+(S.bigGame||200),g200={};LN().forEach(n=>Object.keys(n.scores).forEach(id=>(n.scores[id]||[]).forEach(v=>{if(typeof v==='number'&&v>=big)g200[id]=(g200[id]||0)+1})));
   const lead=(list,f)=>{const m=Math.max(...list.map(f));if(!(m>0))return null;return {names:list.filter(x=>f(x)===m).map(x=>x.name),m}};
   const A=[];
   if(S.kidsMode){
@@ -1782,16 +1787,16 @@ function awardsHtml(rows){
   return `<h2>Season awards</h2><div class="awards">${A.map(([t,w,v])=>`<div class="award"><span>${esc(t)}</span><b>${w?esc(w):'—'}</b>${v!==null&&v!==undefined&&w?`<small>${v}</small>`:''}</div>`).join('')}</div>${S.kidsMode?'':'<p class="hint">Counted from saved nights. Rename awards on the Team tab.</p>'}`;
 }
 function vStandings(){
-  if(!S.nights.length)return '<div class="empty"><p><b>No nights logged yet.</b></p><p>Standings show up after your first night out.</p><button class="btn" data-go="tonight">Bowl a night</button></div>';
+  if(!LN().length)return '<div class="empty"><p><b>No league nights logged yet.</b></p><p>Standings show up after your first league night. Practice games count toward Stats only.</p><button class="btn" data-go="tonight">Bowl a night</button></div>';
   const rows=standings();
-  const tg=[];S.nights.forEach(n=>{for(let g=0;g<S.games;g++){let s=0,c=0;Object.values(n.scores).forEach(a=>{if(typeof a[g]==='number'){s+=a[g];c++}});if(c)tg.push(s)}});
+  const tg=[];LN().forEach(n=>{for(let g=0;g<S.games;g++){let s=0,c=0;Object.values(n.scores).forEach(a=>{if(typeof a[g]==='number'){s+=a[g];c++}});if(c)tg.push(s)}});
   const pins=tg.reduce((a,b)=>a+b,0);
   let h=`<h2 style="margin-top:4px">Team season</h2><div class="stats"><div><b>${pins.toLocaleString()}</b><span>Total pins</span></div><div><b>${tg.length?Math.round(pins/tg.length):'–'}</b><span>Avg team game</span></div><div><b>${tg.length?Math.max(...tg):'–'}</b><span>Best team game</span></div></div>`;
   h=spotlight()+h;
   const K=S.kidsMode;
   h+=`<h2>${K?'Season standings':'Chump & Hero standings'}</h2><div class="tablewrap"><table><thead><tr><th>Bowler</th><th>${K?'Stars':'Hero'}</th>${K?'':'<th>Chump</th><th>Net</th>'}<th>Avg</th><th>HDCP</th><th>High</th></tr></thead><tbody>`;
   rows.forEach(r=>{const net=r.h-r.c;h+=`<tr><td class="name">${esc(r.name)}</td><td><span class="pill h">${r.h}</span></td>${K?'':`<td><span class="pill c">${r.c}</span></td><td class="net ${net>0?'pos':net<0?'neg':''}">${net>0?'+':''}${net}</td>`}<td>${(()=>{const a=avgOf(r.id).avg,lc=lastChange(r.id);return a===null?'—':a+(lc?` <small>${arrow(lc.dAvg,true)}</small>`:'')})()}</td><td>${(()=>{const x=hdNow(r.id),lc=lastChange(r.id);return x===null?'—':x+(lc?` <small>${arrow(lc.dHdcp)}</small>`:'')})()}</td><td>${r.high||'—'}</td></tr>`});
-  return h+`</tbody></table></div><p class="hint">${K?'A Star is the top score of each game.':'Hero is the top score of each game, Chump is the bottom.'} ${K?'':'Net is Hero wins minus Chump losses.'}${H().useForCH&&!K?' Chump &amp; Hero use handicap scores.':''} Avg and HDCP include your league sheet numbers. ${S.nights.length} night${S.nights.length===1?'':'s'} logged.</p>`+awardsHtml(rows);
+  return h+`</tbody></table></div><p class="hint">${K?'A Star is the top score of each game.':'Hero is the top score of each game, Chump is the bottom.'} ${K?'':'Net is Hero wins minus Chump losses.'}${H().useForCH&&!K?' Chump &amp; Hero use handicap scores.':''} Avg and HDCP include your league sheet numbers. ${LN().length} league night${LN().length===1?'':'s'} logged.</p>`+awardsHtml(rows);
 }
 function vJar(){
   const J=S.jar||{},bal=jarBalance(),ev=allEvents(true);
@@ -1866,7 +1871,7 @@ function weekTable(n,canEdit){
 }
 function weekSummary(n){const d=weekData(n);if(!d.rows.length)return 'No scores this week';if(!d.scored)return `${d.rows.length} bowlers, no scores saved`;return `${d.rows.length} bowlers. Team ${d.series.toLocaleString()}${d.seriesH!==d.series?`, ${d.seriesH.toLocaleString()} with HDCP`:''}${d.high?`. High game: ${nameOf(d.high.id)} ${d.high.v}`:''}`}
 function lastWeekCard(){
-  const n=S.nights.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created)[0];
+  const n=LN().slice().sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created)[0];
   if(!n||!weekData(n).rows.length)return '';
   return `<div class="lastweek"><div class="row" style="justify-content:space-between;align-items:baseline"><b>Last week</b><button class="linkbtn" data-go="history">All weeks</button></div><p class="muted" style="margin:2px 0 8px;font-size:.88rem">${esc(fmtDate(n.date))}. ${esc(weekSummary(n))}.</p>${weekTable(n)}</div>`;
 }
@@ -1875,7 +1880,7 @@ function vHistory(){
   const sorted=S.nights.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
   return '<h2 style="margin-top:4px">Week by week</h2><p class="hint" style="margin-top:0">'+(S.kidsMode?'The Star is the top score of each game.':'Hero is the top score of each game, Chump is the bottom.')+' “±Avg” is pins over or under what your average predicted for that many games. HDCP is the handicap series.</p>'+sorted.map((n,idx)=>{
     let gs='';
-    judge(n).forEach((x,i)=>{
+    (n.kind==='practice'?[]:judge(n)).forEach((x,i)=>{
       if(!x){gs+=`<div class="game"><b>G${i+1}</b><span class="muted">Not enough scores</span></div>`;return}
       if(x.tie){gs+=`<div class="game"><b>G${i+1}</b><span class="muted">Everyone tied at ${x.max}</span></div>`;return}
       gs+=`<div class="game"><b>G${i+1}</b><span><span class="tag h">${S.kidsMode?'Star':'Hero'}</span> ${x.heroes.map(id=>esc(nameOf(id))).join(' & ')} (${x.max})</span>${S.kidsMode?'':`<span><span class="tag c">Chump</span> ${x.chumps.map(id=>esc(nameOf(id))).join(' & ')} (${x.min})</span>`}</div>`;
@@ -1902,7 +1907,7 @@ function vHistory(){
           r.players.slice().sort((a,b)=>cmpHand(r.hands[b].score,r.hands[a].score)).map(id=>{const hd=r.hands[id];return `<div class="pkrow${r.winners.includes(id)?' won':''}"><span class="name">${esc(nameOf(id))}</span><span class="pcs sm">${hd.c.length?cardsDim(hd.c,hd.best):'–'}</span><span class="pkname">${esc(hd.name)}</span></div>`}).join('')+'</div>'}).join('')+'</details>';
     }
     jar+=pk;
-    return `<details class="night week" data-wk="${n.id}" ${open?'open':''}><summary><span class="date">${esc(fmtDate(n.date))}</span><span class="nsum">${esc(weekSummary(n))}</span></summary>
+    return `<details class="night week" data-wk="${n.id}" ${open?'open':''}><summary><span class="date">${esc(fmtDate(n.date))}${n.kind==='practice'?' <span class="ptag">Practice</span>':''}</span><span class="nsum">${esc(weekSummary(n))}</span></summary>
     ${wt||`<div class="games">${gs}</div>`}${jar}${nts}${sheets?`<details class="sheets"><summary>Scoresheets</summary>${sheets}</details>`:''}
     <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="linkbtn danger" data-del="${n.id}">Delete this night</button></div></details>`;
   }).join('');
@@ -1932,8 +1937,9 @@ function wire(){
   if($('quick'))$('quick').ontoggle=()=>{quickOpen=$('quick').open};
   if($('startLive'))$('startLive').onclick=()=>{
     if(!pick||!pick.size){toast('Pick at least one bowler for tonight.');return}
-    lg=0;padFor=null;act({action:'startNight',date:$('liveDate').value||today(),lineup:[...pick]},'Night started. Good luck!').then(ok=>{if(ok)pick=null});
+    lg=0;padFor=null;autoOpened=false;act({action:'startNight',kind:startKind,date:$('liveDate').value||today(),lineup:[...pick]},startKind==='practice'?'Practice started':'League night started. Good luck!').then(ok=>{if(ok)pick=null});
   };
+  all('[data-kind]',b=>b.onclick=()=>{startKind=b.dataset.kind;render()});
   all('[data-pick]',b=>b.onclick=()=>{const id=b.dataset.pick;if(pick.has(id))pick.delete(id);else pick.add(id);render()});
   all('[data-pickall]',b=>b.onclick=()=>{pick=new Set(S.bowlers.map(x=>x.id));render()});
   all('[data-picklast]',b=>b.onclick=()=>{const last=S.nights.slice().sort((a,c)=>c.date.localeCompare(a.date)||c.created-a.created).find(n=>Array.isArray(n.lineup));if(last){pick=new Set(last.lineup.filter(id=>S.bowlers.some(x=>x.id===id)));render()}});
