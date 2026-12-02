@@ -458,15 +458,15 @@ details *,details *::before,details *::after{box-sizing:border-box}
 .stats4 div{padding:10px 8px}
 .stats4 b{font-size:1.15rem}
 .alerts{display:flex;flex-direction:column;gap:8px}
-.alert{margin:0;border-left:4px solid var(--red);background:var(--redSoft);border-radius:0 10px 10px 0;padding:10px 12px;font-size:.92rem}
+.alert{margin:0;border-left:4px solid var(--warn);background:var(--warnSoft);border-radius:0 10px 10px 0;padding:10px 12px;font-size:.92rem}
 .heat{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0;border:2px solid var(--line);border-radius:16px;background:var(--surface)}
 .hpin{width:62px;height:62px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;border:2px solid transparent}
 .hpin b{font-size:.72rem;color:var(--muted)}
 .hpin span{font-weight:800;font-size:.95rem}
 .hpin small{font-size:.65rem;color:var(--muted)}
-.hpin.good{background:var(--tealSoft);border-color:var(--teal)}
-.hpin.ok{background:var(--goldSoft);border-color:var(--gold)}
-.hpin.bad{background:var(--redSoft);border-color:var(--red)}
+.hpin.good{background:var(--greenSoft);border-color:var(--green)}
+.hpin.ok{background:var(--surface);border-color:var(--line2)}
+.hpin.bad{background:var(--warnSoft);border-color:var(--warn)}
 .hpin.na{border:2px dashed var(--line)}
 @media (max-width:380px){.pin{width:46px;height:46px}.hpin{width:56px;height:56px}.drow{gap:8px}}
 
@@ -492,6 +492,16 @@ nav.bnav .ldot{position:absolute;top:-1px;right:-9px;width:7px;height:7px;border
 .medal.improved .kind{color:var(--green)}
 .si{width:1.1em;height:1.1em;vertical-align:-.15em}
 .ti{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:.85em;letter-spacing:.02em}
+
+.pcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0 6px}
+.phead{display:flex;align-items:center;gap:14px}
+.phead h2{margin:0;font-size:2rem;line-height:1}
+.pav{width:56px;height:56px;border-radius:16px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:1.5rem;flex:none}
+.pbig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 10px}
+.pbig div{display:flex;flex-direction:column}
+.pbig span{font-size:.82rem;font-weight:600;color:var(--muted)}
+.pbig b{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:3.4rem;line-height:1}
+.pcard .stats{margin:0}
 </style>
 </head>
 <body>
@@ -1056,16 +1066,31 @@ function heatmap(pp){
   return '<div class="heat" role="img" aria-label="Single-pin spare conversion by pin">'+PIN_ROWS.map(row=>'<div class="drow">'+row.map(p=>{const x=pp[p];const r=x.att?x.made/x.att:null;const cls=r===null?'na':r>=.8?'good':r>=.5?'ok':'bad';
     return `<div class="hpin ${cls}"><b>${p}</b><span>${x.att?Math.round(r*100)+'%':'–'}</span><small>${x.att?x.made+'/'+x.att:''}</small></div>`}).join('')+'</div>').join('')+'</div>';
 }
+function profileCard(id){
+  const b=S.bowlers.find(x=>x.id===id);if(!b)return '';
+  const a=avgOf(id).avg,hd=hdNow(id),lc=lastChange(id),big=+(S.bigGame||200);
+  let games=0,high=0,hiSer=0,n200=0;
+  S.nights.forEach(n=>{const v=((n.scores||{})[id]||[]).filter(x=>typeof x==='number');if(!v.length)return;games+=v.length;v.forEach(x=>{if(x>high)high=x;if(x>=big)n200++});const ser=v.reduce((p,q)=>p+q,0);if(v.length===S.games&&ser>hiSer)hiSer=ser});
+  const st=standings().find(r=>r.id===id)||{h:0,c:0};
+  const hand=handOf(id),init=b.name.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const tile=(l,v)=>`<div><b>${v}</b><span>${l}</span></div>`;
+  return `<section class="pcard"><div class="phead"><div class="pav" aria-hidden="true">${esc(init)}</div><div><h2>${esc(b.name)}</h2><span class="muted">${hand?(hand==='L'?'Left-handed':'Right-handed')+' · ':''}${games} game${games===1?'':'s'} logged</span></div></div>
+  <div class="pbig"><div><span>Average</span><b>${a===null?'—':a}</b>${lc&&lc.dAvg?`<small>${arrow(lc.dAvg,true)}</small>`:''}</div><div><span>Handicap</span><b>${hd===null?'—':hd}</b><small class="muted">${H().pct}% of ${H().basis}</small></div></div>
+  <div class="stats stats4">${tile('High game',high||'–')}${tile('High series',hiSer||'–')}${tile(S.kidsMode?'Stars':'Hero',st.h)}${S.kidsMode?tile(big+'+ games',n200):tile('Chump',st.c)}</div></section>`;
+}
 function vStats(){
   if(!S.bowlers.length)return '<div class="empty"><p><b>Add bowlers first.</b></p></div>';
   if(!statsFor||!S.bowlers.some(b=>b.id===statsFor))statsFor=S.bowlers[0].id;
   let h='';
-  const cr=S.bowlers.map(b=>({b,c:cornerStats(b.id)})).filter(o=>o.c.att);
-  if(cr.length)h+=`<h2 style="margin-top:4px">Corner pins</h2><div class="tablewrap"><table><thead><tr><th>Bowler</th><th>Pin</th><th>Made</th><th>Rate</th></tr></thead><tbody>${cr.sort((a,b)=>b.c.made/b.c.att-a.c.made/a.c.att).map(({b,c})=>`<tr><td class="name">${esc(b.name)} ${handBadge(b.id)}</td><td>${c.pin}</td><td>${c.made} of ${c.att}</td><td><b>${pct(c.made,c.att)}</b></td></tr>`).join('')}</tbody></table></div><p class="hint">Righties: single 10-pin spares. Lefties: single 7-pin spares.</p>`;
   h+='<div class="chips" style="margin-top:14px">'+S.bowlers.map(b=>`<button class="chip" data-stat="${b.id}" aria-pressed="${b.id===statsFor}">${esc(b.name)}</button>`).join('')+'</div>';
+  h+=profileCard(statsFor);
   if(S.kidsMode)h+=kidsProfileHtml(statsFor);
+  const teamCorner=()=>{let h='';
+  const cr=S.bowlers.map(b=>({b,c:cornerStats(b.id)})).filter(o=>o.c.att);
+  if(cr.length)h+=`<h2>Team corner pins</h2><div class="tablewrap"><table><thead><tr><th>Bowler</th><th>Pin</th><th>Made</th><th>Rate</th></tr></thead><tbody>${cr.sort((a,b)=>b.c.made/b.c.att-a.c.made/a.c.att).map(({b,c})=>`<tr><td class="name">${esc(b.name)} ${handBadge(b.id)}</td><td>${c.pin}</td><td>${c.made} of ${c.att}</td><td><b>${pct(c.made,c.att)}</b></td></tr>`).join('')}</tbody></table></div><p class="hint">Righties: single 10-pin spares. Lefties: single 7-pin spares.</p>`;
+  return h};
   const rk=bowlerRacks(statsFor);
-  if(!rk.length)return h+avgHistory(statsFor)+'<div class="empty"><p><b>No frames yet.</b></p><p>Stats come from games scored frame by frame. On bowl night, turn on “Track scores and frames” and score a game by frames. Use the pin deck for split and pin-by-pin stats.</p></div>'+journal();
+  if(!rk.length)return h+avgHistory(statsFor)+teamCorner()+'<div class="empty"><p><b>No frames yet.</b></p><p>Stats come from games scored frame by frame. On bowl night, turn on “Track scores and frames” and score a game by frames. Use the pin deck for split and pin-by-pin stats.</p></div>'+journal();
   const s=statsOf(rk),al=alertsOf(rk);
   h+=`<div class="stats stats4"><div><b>${pct(s.strikes,s.fb)}</b><span>Strikes</span></div><div><b>${pct(s.spares.made,s.spares.att)}</b><span>Spares</span></div><div><b>${pct(s.single.made,s.single.att)}</b><span>Single-pin</span></div><div><b>${pct(s.splits.made,s.splits.att)}</b><span>Splits</span></div></div>`;
   const cs=cornerStats(statsFor);
@@ -1073,7 +1098,7 @@ function vStats(){
   h+=`<h2>Trouble spots</h2>`+(al.length?`<div class="alerts">${al.map(a=>`<p class="alert">${esc(a.text)}</p>`).join('')}</div>`:'<p class="muted">Nothing worrying right now. Alerts show up when misses start repeating.</p>');
   h+=`<h2>Spare conversion</h2><div class="tablewrap"><table><thead><tr><th>Leave</th><th>Made</th><th>Tries</th><th>Rate</th></tr></thead><tbody>`+
     [['Single pin',s.single],['Multi-pin',s.multi],['Splits',s.splits],['All spares',s.spares]].map(([l,x])=>`<tr><td class="name">${l}</td><td>${x.made}</td><td>${x.att}</td><td><b>${pct(x.made,x.att)}</b></td></tr>`).join('')+'</tbody></table></div>';
-  h+=`<h2>Single-pin spares by pin</h2>${heatmap(s.perPin)}<p class="hint">Teal is 80% or better, gold is 50 to 79%, red is under 50%. Needs the pin deck.</p>`;
+  h+=`<h2>Single-pin spares by pin</h2>${heatmap(s.perPin)}<p class="hint">Green is 80% or better, plain is 50 to 79%, amber is under 50%. Needs the pin deck.</p>`;
   const top=Object.entries(s.leaves).sort((a,b)=>b[1]-a[1]).slice(0,5);
   if(top.length)h+=`<h2>Most common leaves</h2><div class="tablewrap"><table><tbody>${top.map(([m,n])=>`<tr><td class="name">${esc(leaveLabel(+m))}${isSplit(+m)?' <span class="tag c">split</span>':''}</td><td>${n}×</td></tr>`).join('')}</tbody></table></div>`;
   const sr={};const addR=(x)=>{const l=x.lane||'all';const o=sr[l]=sr[l]||{n:0};o.n++;o[x.h]=(o[x.h]||0)+1};
@@ -1084,6 +1109,7 @@ function vStats(){
   if(lanes.length)h+=`<h2>By lane</h2><div class="tablewrap"><table><thead><tr><th>Lane</th><th>Strikes</th><th>Spares</th><th>Frames</th></tr></thead><tbody>${lanes.map(([l,v])=>`<tr><td class="name">Lane ${l}</td><td>${pct(v.st,v.fb)}</td><td>${pct(v.made,v.att)}</td><td>${v.fb}</td></tr>`).join('')}</tbody></table></div>`;
   h+=avgHistory(statsFor);
   h+=journal();
+  h+=teamCorner();
   if(!s.deckRacks)h+='<p class="hint">Tip: score with the pin deck to unlock split stats, the pin heatmap and leave tracking.</p>';
   return h;
 }

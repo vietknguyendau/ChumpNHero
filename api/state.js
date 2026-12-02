@@ -495,8 +495,19 @@ export default async function handler(req, res) {
     if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
     const pin = process.env.TEAM_PIN;
-    if (pin && req.headers["x-team-pin"] !== pin) {
-      return res.status(401).json({ error: "Wrong or missing team PIN" });
+    if (pin) {
+      // Slow down PIN guessing: 20 wrong tries from one connection locks it out for 15 minutes.
+      const ip = String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "?").split(",")[0].trim().slice(0, 64);
+      const failKey = P + "pinfail:" + ip;
+      const given = req.headers["x-team-pin"];
+      if (given && given !== pin) {
+        const n = await redis.incr(failKey);
+        if (n === 1) await redis.expire(failKey, 900);
+        if (n > 20) return res.status(429).json({ error: "Too many wrong PINs. Try again in 15 minutes." });
+        return res.status(401).json({ error: "Wrong or missing team PIN" });
+      }
+      if (given !== pin) return res.status(401).json({ error: "Wrong or missing team PIN" });
+      if ((+(await redis.get(failKey)) || 0) > 20) return res.status(429).json({ error: "Too many wrong PINs. Try again in 15 minutes." });
     }
 
     const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
