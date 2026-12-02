@@ -572,8 +572,8 @@ export default async function handler(req, res) {
       }
       // Redo the score-based jar entries for this night (taps are kept).
       n.jarEvents = (n.jarEvents || []).filter((e) => e.k !== "chump" && !(e.k === "game200" && e.auto));
-      const prior = values(await redis.hgetall(K.nights)).filter((x) => x.id !== n.id && (x.date < n.date || (x.date === n.date && x.created < n.created)));
-      scoreEvents(n.scores, n.jarEvents, settingsNow, prior, roster, games);
+      const prior = values(await redis.hgetall(K.nights)).filter((x) => x.kind !== "practice" && x.id !== n.id && (x.date < n.date || (x.date === n.date && x.created < n.created)));
+      if (n.kind !== "practice") scoreEvents(n.scores, n.jarEvents, settingsNow, prior, roster, games);
       await redis.hset(K.nights, { [n.id]: JSON.stringify(n) });
     } else if (action === "removeNightJar") {
       // Fix a mistake in a saved night's jar.
@@ -634,7 +634,8 @@ export default async function handler(req, res) {
       if (!lineup.length) return bad(res, "Pick at least one bowler for tonight");
       for (const k of pokerKeys()) await redis.del(k);
       if ((await getSettings()).pokerOn) for (let g = 0; g < 5; g++) await redis.rpush(K.deck + g, ...newDeck());
-      await redis.set(K.liveMeta, JSON.stringify({ date, started: Date.now(), lineup }));
+      const kind = body.kind === "practice" ? "practice" : "league";
+      await redis.set(K.liveMeta, JSON.stringify({ date, started: Date.now(), lineup, kind }));
     } else if (action === "setRolls") {
       if (!(await redis.get(K.liveMeta))) return bad(res, "No night in progress. Start one first.");
       const id = String(body.bowlerId || "").slice(0, 20);
@@ -690,6 +691,7 @@ export default async function handler(req, res) {
         await redis.hset(K.liveTot, { [key]: JSON.stringify(t) });
       }
     } else if (action === "addJar") {
+      if ((parse(await redis.get(K.liveMeta)) || {}).kind === "practice") return bad(res, "No jar during practice");
       if (!(await redis.get(K.liveMeta))) return bad(res, "No night in progress. Start one first.");
       const b = String(body.bowlerId || "").slice(0, 20), k = String(body.k || "");
       const custom = (await getSettings()).customJar.find((c) => c.k === k);
@@ -866,11 +868,13 @@ export default async function handler(req, res) {
       const inLineup = (id) => !Array.isArray(meta.lineup) || meta.lineup.includes(id);
       for (const o of [scores, rolls, splits, leaves, marks]) for (const id of Object.keys(o)) if (!inLineup(id)) delete o[id];
       for (let i = jarEvents.length - 1; i >= 0; i--) if (!inLineup(jarEvents[i].b)) jarEvents.splice(i, 1);
-      // Fines and bounties detected from the frames.
+      // Fines and bounties detected from the frames (league nights only; practice has no jar).
       const settingsNow = await getSettings();
+      const practice = meta.kind === "practice";
+      if (practice) jarEvents.length = 0;
       const isIn = (e) => (e.fine !== undefined ? e.fine : !["splitConv", "bigSplitConv", "double", "triple", "fourBagger", "moreStrikes", "clutch10", "game200", "pokerWin"].includes(e.k));
       let potBase = null;
-      for (const id of Object.keys(rolls)) {
+      for (const id of practice ? [] : Object.keys(rolls)) {
         rolls[id].forEach((r, g) => {
           if (!r) return;
           autoJar(r, leaves[id][g], marks[id] && marks[id][g]).forEach((a) => {
@@ -886,7 +890,7 @@ export default async function handler(req, res) {
           });
         });
       }
-      scoreEvents(scores, jarEvents, settingsNow, values(await_nights), values(await redis.hgetall(K.bowlers)), games);
+      if (!practice) scoreEvents(scores, jarEvents, settingsNow, values(await_nights).filter((x) => x.kind !== "practice"), values(await redis.hgetall(K.bowlers)), games);
       const notes = {};
       for (const [k, v] of Object.entries(notesRaw)) if (k === "lanes" || inLineup(k.split(":")[0])) notes[k] = parse(v);
       if (!Object.values(scores).some((x) => x.some((v) => v !== null)) && !jarEvents.length && Object.keys(notes).length === 0)
@@ -894,6 +898,7 @@ export default async function handler(req, res) {
       const shots = {};
       for (const [k, v] of Object.entries(shotsRaw)) if (inLineup(k.split(":")[0])) shots[k] = parse(v);
       const n = { id: uid(), date: meta.date, lineup: meta.lineup, shots, scores, rolls, splits, leaves, marks, jarEvents, notes, poker, created: Date.now() };
+      if (practice) n.kind = "practice";
       await redis.hset(K.nights, { [n.id]: JSON.stringify(n) });
       for (const k of [K.live, K.liveTot, K.liveJar, K.liveNotes, K.liveShots, K.liveMeta, ...pokerKeys()]) await redis.del(k);
     } else if (action === "cancelNight") {
