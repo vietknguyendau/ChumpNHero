@@ -515,6 +515,7 @@ nav.bnav .ldot{position:absolute;top:-1px;right:-9px;width:7px;height:7px;border
 .jartog span{display:flex;flex-direction:column;line-height:1.2}
 .jartog small{color:var(--muted);font-size:.82rem}
 .jarbody{margin-top:4px}
+.kseg{margin:10px 0}
 </style>
 </head>
 <body>
@@ -551,7 +552,7 @@ const VIEWS=['tonight','standings','stats','jar','history','team'];
 let view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'tonight';
 let loaded=false,loadError=false,busy=false,draft=null,quickOpen=false,editJar=false,newFine=true;
 let lg=0,sel=null,padFor=null,ov={},ver=0,flushing=false,flushT=null,pendingJar=[],removedJar={};
-let jarOpen=new Set((()=>{try{return JSON.parse(localStorage.getItem('pc-jaropen')||'[]')}catch(e){return []}})()),autoOpened=false,pendingJump=null,auto=true,showScores=false,deck=false,deckUp=new Set(),openNotes={},statsFor=null;
+let kidDeck=(()=>{try{return localStorage.getItem('pc-kiddeck')!=='0'}catch(e){return true}})(),jarOpen=new Set((()=>{try{return JSON.parse(localStorage.getItem('pc-jaropen')||'[]')}catch(e){return []}})()),autoOpened=false,pendingJump=null,auto=true,showScores=false,deck=false,deckUp=new Set(),openNotes={},statsFor=null;
 try{auto=localStorage.getItem('pc-auto')!=='0';showScores=localStorage.getItem('ch-scores')==='1';deck=localStorage.getItem('ch-deck')==='1'}catch(e){}
 const root=document.getElementById('root');
 const ICON={home:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>`,live:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>`,stats:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M7 16V9M12 16V4M17 16v-5"/></svg>`,jar:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8M9 3v3L6.5 9.5V19a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2V9.5L15 6V3"/><path d="M9.5 14h5"/></svg>`,team:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>`,sun:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`,moon:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>`,auto:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>`};
@@ -1455,7 +1456,7 @@ function kidsStage(){
   return `<div class="kstage"><div class="kturn"><span>${esc(nameOf(id))}’s turn</span><small>Frame ${nb.done?10:nb.frame+1}${nb.done?'':`, ball ${nb.ball+1}`}</small></div>
   <div class="kscore"><span>Game ${lg+1}${!sc.complete&&r.length&&sc.thru<frameOfRolls(r).slice(-1)[0]+1?' <small class="muted">(waiting on bonus)</small>':''}</span><b>${sc.thru||sc.complete?sc.total:'–'}</b></div>
   <div class="kframes">${sheet(sc,nb,false,r,getLeaves(id,lg),getMarks(id,lg))}</div>
-  ${nb.done?'<p class="muted">Game done!</p>':S.strictTurns&&id!==t.id?`<p class="waitturn">${esc(nameOf(t.id))} is up. ${esc(nameOf(id))} goes after them in frame ${nb.frame+1}.</p>`:`<div class="kpad">${pad}</div>`}
+  ${nb.done?'<p class="muted">Game done!</p>':S.strictTurns&&id!==t.id?`<p class="waitturn">${esc(nameOf(t.id))} is up. ${esc(nameOf(id))} goes after them in frame ${nb.frame+1}.</p>`:`<div class="seg entryseg kseg" role="group" aria-label="How to enter balls"><button data-kdeck="1" aria-pressed="${kidDeck}">Pin deck</button><button data-kdeck="0" aria-pressed="${!kidDeck}">Big buttons</button></div>${kidDeck&&availMask(r,getLeaves(id,lg))!==null?deckView(nb,r,getLeaves(id,lg),true):`<div class="kpad">${pad}</div>`}`}
   <div class="row" style="justify-content:space-between;margin-top:10px;align-items:center"><button class="btn ghost kundo" data-kundo="${id}" ${r.length?'':'disabled'}>Undo</button>
   <span class="kfoul"><button class="linkbtn" data-pins="0" data-mk="f">Foul</button>${padFor&&padFor!==t.id?` · <button class="linkbtn" data-kback="1">Back to ${esc(nameOf(t.id))}</button>`:''}</span></div>
   ${tb.length?`<div class="ktonight">${tb.map(b=>`<span class="kbadge" title="${esc(b.desc)}">${b.icon} ${esc(b.name)}</span>`).join('')}</div>`:''}</div>`;
@@ -1555,8 +1556,8 @@ function sheet(sc,nb,small,r,L,M){
   }).join('')+'</div>';
 }
 function availMask(r,L){const nb=nextBall(r);if(nb.done)return null;if(nb.max===10)return ALL_PINS;const p=L[r.length-1];return typeof p==='number'?p:null}
-function deckView(nb,r,L){
-  if(nb.done)return pad(nb,r);
+function deckView(nb,r,L,kid){
+  if(nb.done)return kid?'':pad(nb,r);
   const av=availMask(r,L);
   if(av===null)return `<p class="hint" style="margin:0 0 8px">This frame’s first ball was entered on the number pad, so finish the frame there.</p>`+pad(nb,r);
   let up=0;deckUp.forEach(p=>{if(av&bit(p))up|=bit(p)});
@@ -1570,7 +1571,7 @@ function deckView(nb,r,L){
   return `<p class="hint" style="margin:0 0 8px">Tap the pins still standing, then record.</p>${tri}<div class="deckinfo">${tag||'<span></span>'}<span class="muted">${down} down, ${popcount(up)} standing</span></div>
   <div class="deckbtns"><button class="btn" data-deckrec="1">${recLabel}</button><button class="btn ghost" data-deckall="all">${first?'Strike':'Spare'}</button></div>
   <div class="deckzero"><span class="muted">No pins:</span><button class="cb gut" data-deckall="none" data-mk="g">Gutter</button><button class="cb miss" data-deckall="none" data-mk="m">Miss</button><button class="cb foul" data-deckall="none" data-mk="f">Foul</button></div>
-  <div class="row" style="margin-top:10px;justify-content:space-between"><button class="btn ghost" id="undo" ${r.length?'':'disabled'}>Undo</button>${auto?'<button class="linkbtn" id="nextB">Skip to next bowler</button>':''}</div>`;
+  ${kid?'':`<div class="row" style="margin-top:10px;justify-content:space-between"><button class="btn ghost" id="undo" ${r.length?'':'disabled'}>Undo</button>${auto?'<button class="linkbtn" id="nextB">Skip to next bowler</button>':''}</div>`}`;
 }
 function entry(nb,r,L){
   return `<div class="seg entryseg" role="group" aria-label="How to enter rolls"><button data-deck="0" aria-pressed="${!deck}">Number pad</button><button data-deck="1" aria-pressed="${deck}">Pin deck</button></div>`+(deck?deckView(nb,r,L):pad(nb,r));
@@ -1987,6 +1988,7 @@ function wire(){
   all('[data-frames]',b=>b.onclick=()=>{lg=+b.dataset.fg;padFor=sel=b.dataset.frames;deckUp=new Set();render()});
   if($('closePad'))$('closePad').onclick=()=>{padFor=null;deckUp=new Set();render()};
   all('[data-pins]',b=>b.onclick=()=>roll(+b.dataset.pins,undefined,b.dataset.mk));
+  all('[data-kdeck]',b=>b.onclick=()=>{kidDeck=b.dataset.kdeck==='1';deckUp=new Set();try{localStorage.setItem('pc-kiddeck',kidDeck?'1':'0')}catch(x){}render()});
   all('[data-deck]',b=>b.onclick=()=>{deck=b.dataset.deck==='1';deckUp=new Set();try{localStorage.setItem('ch-deck',deck?'1':'0')}catch(x){}render()});
   all('[data-pin]',b=>b.onclick=()=>{const p=+b.dataset.pin;if(deckUp.has(p))deckUp.delete(p);else deckUp.add(p);render()});
   const deckAv=()=>availMask(getRolls(sel,lg),getLeaves(sel,lg));
