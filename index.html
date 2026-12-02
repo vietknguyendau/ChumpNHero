@@ -1472,7 +1472,8 @@ function teamTable(teams,scoreOf,hdOf,mode){
     for(let g=0;g<S.games;g++){
       let pins=0,hc=0,n=0,done=true;
       t.ids.forEach(id=>{const x=scoreOf(id,g);if(!x)return;pins+=x.v;if(mode==='hdcp')hc+=hdOf(id)||0;n++;if(!x.complete)done=false});
-      const avg=n?(pins+hc)/n+bonus:null;if(avg!==null){series+=avg;anyG=true}
+      // Custom pins: straight team total plus the pins given, no handicap and no averaging.
+      const avg=n?(mode==='custom'?pins+bonus:(pins+hc)/n):null;if(avg!==null){series+=avg;anyG=true}
       games.push({pins,hc,n,avg,done:n>0&&done});
     }
     return {name:t.name,ids:t.ids,games,series:anyG?series:null,bonus};
@@ -1493,8 +1494,8 @@ function teamsBlock(){
     h+=`<div class="tnames">${teams.map((t,i)=>`<div class="tnm"><label class="field">Team ${i+1} name<input type="text" maxlength="20" data-tname="${i}" value="${esc(t.name)}"></label>${mode==='custom'?`<label class="field">Pins per game<input type="number" inputmode="numeric" min="0" max="300" data-tbonus="${i}" value="${+t.bonus||0}"></label>`:''}</div>`).join('')}</div>`;
     const rows=teamTable(teams,gameScore,hdNow,mode),gl=leaders(rows,r=>r.games[lg].avg),sl=leaders(rows,r=>r.series);
     h+=`<div class="tboard">${rows.map(r=>{const G=r.games[lg];return `<div class="tcard${gl.has(r.name)&&G.avg!==null?' lead':''}"><div class="tchead"><b>${esc(r.name)}</b><small>${r.ids.map(id=>esc(nameOf(id))).join(', ')||'No bowlers yet'}</small></div>
-      <div class="tcnums"><div><span>Game ${lg+1}</span><b>${r1(G.avg)}</b><small>${G.n?`${G.pins}${mode==='hdcp'?` + ${G.hc} hdcp`:''}, ${G.n} bowler${G.n===1?'':'s'}${r.bonus?`, +${r.bonus} pins`:''}${G.done?'':' · in progress'}`:'No scores yet'}</small></div><div><span>Series</span><b${sl.has(r.name)&&r.series!==null?' class="sl"':''}>${r1(r.series)}</b><small>sum of game averages</small></div></div></div>`}).join('')}</div>
-      <p class="hint">Each game compares the average per bowler${mode==='hdcp'?' of score plus handicap':mode==='custom'?', plus the pins you gave each team':' (scratch)'}, so uneven teams (like 2 vs 3) are fair. Just for fun: no jar, no league effect.</p>`;
+      <div class="tcnums"><div><span>Game ${lg+1}</span><b>${r1(G.avg)}</b><small>${G.n?(mode==='custom'?`${G.pins} pins + ${r.bonus} given, ${G.n} bowler${G.n===1?'':'s'}`:`${G.pins}${mode==='hdcp'?` + ${G.hc} hdcp`:''}, ${G.n} bowler${G.n===1?'':'s'}`)+(G.done?'':' · in progress'):'No scores yet'}</small></div><div><span>Series</span><b${sl.has(r.name)&&r.series!==null?' class="sl"':''}>${r1(r.series)}</b><small>${mode==='custom'?'total of all games':'sum of game averages'}</small></div></div></div>`}).join('')}</div>
+      <p class="hint">${mode==='custom'?'Custom pins: straight team totals plus the pins you gave each team. No handicap, no averaging.':`Each game compares the average per bowler${mode==='hdcp'?' of score plus handicap':' (scratch)'}, so uneven teams (like 2 vs 3) are fair.`} Just for fun: no jar, no league effect.</p>`;
   }
   return h+'</details>';
 }
