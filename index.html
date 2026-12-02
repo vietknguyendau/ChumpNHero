@@ -511,6 +511,10 @@ nav.bnav .ldot{position:absolute;top:-1px;right:-9px;width:7px;height:7px;border
 .jump.on small{color:var(--bg);opacity:.8}
 .jump .updot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--red)}
 .bcard{scroll-margin-top:84px}
+.jartog{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;min-height:48px;margin-top:10px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.jartog span{display:flex;flex-direction:column;line-height:1.2}
+.jartog small{color:var(--muted);font-size:.82rem}
+.jarbody{margin-top:4px}
 </style>
 </head>
 <body>
@@ -547,7 +551,7 @@ const VIEWS=['tonight','standings','stats','jar','history','team'];
 let view=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'tonight';
 let loaded=false,loadError=false,busy=false,draft=null,quickOpen=false,editJar=false,newFine=true;
 let lg=0,sel=null,padFor=null,ov={},ver=0,flushing=false,flushT=null,pendingJar=[],removedJar={};
-let autoOpened=false,pendingJump=null,auto=true,showScores=false,deck=false,deckUp=new Set(),openNotes={},statsFor=null;
+let jarOpen=new Set((()=>{try{return JSON.parse(localStorage.getItem('pc-jaropen')||'[]')}catch(e){return []}})()),autoOpened=false,pendingJump=null,auto=true,showScores=false,deck=false,deckUp=new Set(),openNotes={},statsFor=null;
 try{auto=localStorage.getItem('pc-auto')!=='0';showScores=localStorage.getItem('ch-scores')==='1';deck=localStorage.getItem('ch-deck')==='1'}catch(e){}
 const root=document.getElementById('root');
 const ICON={home:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>`,live:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>`,stats:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M7 16V9M12 16V4M17 16v-5"/></svg>`,jar:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8M9 3v3L6.5 9.5V19a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2V9.5L15 6V3"/><path d="M9.5 14h5"/></svg>`,team:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>`,sun:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`,moon:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>`,auto:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>`};
@@ -1598,8 +1602,12 @@ function card(b){
   let h=`<section class="bcard${padFor===b.id?' open':''}" id="card-${b.id}"><div class="bhead"><h3>${esc(b.name)} ${handBadge(b.id)}${(()=>{const a=avgOf(b.id).avg;const lc=lastChange(b.id);return a===null?'':`<small class="avgline">Avg ${a}${lc?' '+arrow(lc.dAvg,true):''}, HDCP ${hdcpOf(a)}${lc?' '+arrow(lc.dHdcp):''}</small>`})()}</h3><span class="bjar ${J.net>0?'pos':J.net<0?'neg':''}">${J.paid||J.won?smoney(J.net):'$0.00'}</span></div>`;
   const al=alertsOf(bowlerRacks(b.id))[0];
   if(al)h+=`<p class="heads"><b>Heads up</b> ${esc(al.text)}</p>`;
-  if(!S.kidsMode||S.kidsJar)h+=`<div class="jrow"><span class="jt">Fines</span><div class="jbs">${activeF.map(chip).join('')||'<span class="muted">All fines are off</span>'}</div></div>`;
-  if(!S.kidsMode||S.kidsJar)h+=`<div class="jrow"><span class="jt">Bounties</span><div class="jbs">${activeB.map(chip).join('')||'<span class="muted">All bounties are off</span>'}</div></div>`;
+  let jh='';
+  jh+=`<div class="jrow"><span class="jt">Fines</span><div class="jbs">${activeF.map(chip).join('')||'<span class="muted">All fines are off</span>'}</div></div>`;
+  jh+=`<div class="jrow"><span class="jt">Bounties</span><div class="jbs">${activeB.map(chip).join('')||'<span class="muted">All bounties are off</span>'}</div></div>`;
+  if(!S.kidsMode||S.kidsJar){const open=jarOpen.has(b.id),n=evs.length;
+    h+=`<button class="jartog" data-jartog="${b.id}" aria-expanded="${open}"><span><b>Fines &amp; bounties</b><small>${n?`${n} tonight · ${smoney(J.net)}`:'None yet tonight'}</small></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${open?'m6 15 6-6 6 6':'m6 9 6 6 6-6'}"/></svg></button>`;
+    if(open)h+=`<div class="jarbody">${jh}</div>`}
   if(!showScores){}
   else if(padFor===b.id){h+=`<div class="scorewrap">${scores}`;
     const r=getRolls(b.id,lg),L=getLeaves(b.id,lg),sc=scoreGame(r),nb=nextBall(r);
@@ -1972,6 +1980,7 @@ function wire(){
   all('[data-g]',b=>b.onclick=()=>{lg=+b.dataset.g;deckUp=new Set();render()});
   if(pendingJump){const c=$('card-'+pendingJump);pendingJump=null;if(c)setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'start'}),60)}
   {const jb=root.querySelector('.jumpbar'),jo=jb&&jb.querySelector('.jump.on');if(jo)jb.scrollLeft=jo.offsetLeft-jb.clientWidth/2+jo.offsetWidth/2}
+  all('[data-jartog]',b=>b.onclick=()=>{const id=b.dataset.jartog;jarOpen.has(id)?jarOpen.delete(id):jarOpen.add(id);try{localStorage.setItem('pc-jaropen',JSON.stringify([...jarOpen]))}catch(e){}render()});
   all('[data-jump]',b=>b.onclick=()=>{const id=b.dataset.jump;if(showScores){padFor=sel=id;deckUp=new Set()}render();
     const c=$('card-'+id);if(c)c.scrollIntoView({behavior:'smooth',block:'start'});
     const j=root.querySelector('.jump.on');if(j)j.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})});
