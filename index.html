@@ -686,8 +686,9 @@ async function post(payload,retried){
     const d=await r.json().catch(()=>({}));
     if(r.status===401&&d.needViewPin){needView=true;render();return {ok:false,d:{error:'Enter the view PIN first.'}}}
     if(r.status===401&&!retried){const p=prompt('Enter your team PIN to save');if(p){setPin(p.trim());return post(payload,true)}return {ok:false,d:{error:'Saving needs the team PIN.'}}}
-    return {ok:r.ok,d};
-  }catch(e){return {ok:false,d:{error:'No connection. Try again.'}}}
+    if(r.status===503&&d.retry&&(retried||0)<4){await new Promise(z=>setTimeout(z,400+Math.random()*400));return post(payload,(retried||0)+1)}
+    return {ok:r.ok,d,net:r.status>=500};
+  }catch(e){return {ok:false,net:true,d:{error:'No connection. Try again.'}}}
 }
 async function act(payload,msg){
   if(busy)return false;busy=true;
@@ -724,11 +725,20 @@ async function flush(){
     const k=Object.keys(ov).find(k=>ov[k].dirty);if(!k)break;
     const o=ov[k];o.dirty=false;const v=o.ver;const [b,g]=k.split(':');
     const x=await post({action:'setRolls',bowlerId:b,game:+g,rolls:o.rolls,leaves:o.L,marks:o.M});
-    if(x.ok){S=x.d;if(ov[k]&&ov[k].ver===v)delete ov[k]}
+    if(x.ok){S=x.d;if(ov[k]&&ov[k].ver===v)delete ov[k];if(syncWait){syncWait=0;toast('Back online. All balls saved.')}}
+    else if(x.net){
+      // Bad signal: keep what was entered and try again, instead of throwing it away.
+      if(ov[k]&&ov[k].ver===v)ov[k].dirty=true;
+      if(!syncWait)toast('No signal. Your balls are kept and will save when you reconnect.');
+      syncWait=Math.min(15000,(syncWait||1000)*2);clearTimeout(flushT);flushT=setTimeout(flush,syncWait);break}
     else{toast(x.d.error||'Could not save that roll.');delete ov[k];break}
   }
   flushing=false;if(!typing())render();pkRefresh();
 }
+let syncWait=0;
+window.addEventListener('online',()=>{if(syncWait){clearTimeout(flushT);flush()}});
+const unsent=()=>Object.values(ov).filter(o=>o.dirty).length;
+window.addEventListener('beforeunload',e=>{if(unsent()){e.preventDefault();e.returnValue=''}});
 function advance(){
   deckUp=new Set();const t=curTurn(lg);if(t){sel=padFor=t.id}
 }

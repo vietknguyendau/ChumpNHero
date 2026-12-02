@@ -460,6 +460,22 @@ const pokerKeys = () => [K.poker, K.pokerManual, ...[0, 1, 2, 3, 4].map((g) => K
 
 const bad = (res, msg) => res.status(400).json({ error: msg });
 
+// One change at a time. Many saves read a record, change it and write it back; without this,
+// two phones saving together can overwrite each other or save a night twice.
+const LOCK = P + "lock";
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function acquireLock() {
+  const tok = "t" + crypto.randomBytes(8).toString("hex"); // letter first so Redis never reads it back as a number
+  for (let i = 0; i < 80; i++) { // up to ~6 s of waiting
+    if (await redis.set(LOCK, tok, { nx: true, px: 10000 })) return tok;
+    await sleep(60 + Math.floor(Math.random() * 40));
+  }
+  return null;
+}
+async function releaseLock(tok) {
+  try { if (String(await redis.get(LOCK)) === tok) await redis.del(LOCK); } catch (e) { /* expires on its own */ }
+}
+
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   try {
@@ -478,6 +494,12 @@ export default async function handler(req, res) {
 
     const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body || {};
     const { action } = body;
+    const lockTok = await acquireLock();
+    if (!lockTok) return res.status(503).json({ error: "Busy saving another change. Trying again…", retry: true });
+    // Let go of the lock before the reply goes out: Vercel can pause the function right after replying.
+    const reply = res.json.bind(res);
+    res.json = async (d) => { await releaseLock(lockTok); return reply(d); };
+    try {
 
     if (action === "addBowler") {
       const name = String(body.name || "").trim().slice(0, 30);
@@ -780,7 +802,8 @@ export default async function handler(req, res) {
       return res.status(200).json({ cards: { [g]: h2 }, tossed: { [g]: h.d }, auto: { [g]: h.ad } });
     } else if (action === "finishNight") {
       const meta = parse(await redis.get(K.liveMeta));
-      if (!meta) return bad(res, "No night in progress");
+      // Already saved by someone else a moment ago: report success instead of an error or a second copy.
+      if (!meta) return res.status(200).json({ ...(await readState()), alreadySaved: true });
       const { games, jar } = await getSettings();
       // Show down any poker hand still face down.
       const pk0 = (await redis.hgetall(K.poker)) || {}, sNow = await getSettings();
@@ -858,6 +881,9 @@ export default async function handler(req, res) {
     }
 
     return res.status(200).json(await readState());
+    } finally {
+      await releaseLock(lockTok);
+    }
   } catch (err) {
     console.error(err);
     return res.status(500).json({ error: "Server error. Check that the Redis database is connected." });
