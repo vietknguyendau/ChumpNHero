@@ -711,6 +711,19 @@ export default async function handler(req, res) {
       if (body.on === false) cur.delete(id); else cur.add(id);
       meta.skip[g] = [...cur];
       await redis.set(K.liveMeta, JSON.stringify(meta));
+    } else if (action === "setTeams") {
+      // Tonight's side matchups (2v2, 2v3, custom). Display and history only: no money, no league effect.
+      const meta = parse(await redis.get(K.liveMeta));
+      if (!meta) return bad(res, "No night in progress");
+      const lineup = Array.isArray(meta.lineup) ? meta.lineup : [];
+      const seen = new Set(), teams = [];
+      for (const t of (Array.isArray(body.teams) ? body.teams : []).slice(0, 6)) {
+        const ids = (Array.isArray(t && t.ids) ? t.ids : []).filter((id) => lineup.includes(id) && !seen.has(id));
+        ids.forEach((id) => seen.add(id));
+        teams.push({ name: String((t && t.name) || "").trim().slice(0, 20) || "Team " + (teams.length + 1), ids });
+      }
+      if (teams.length === 1) return bad(res, "Make at least two teams");
+      await redis.set(K.liveMeta, JSON.stringify({ ...meta, teams: teams.length ? teams : undefined }));
     } else if (action === "setLineup") {
       const meta = parse(await redis.get(K.liveMeta));
       if (!meta) return bad(res, "No night in progress");
@@ -899,6 +912,7 @@ export default async function handler(req, res) {
       for (const [k, v] of Object.entries(shotsRaw)) if (inLineup(k.split(":")[0])) shots[k] = parse(v);
       const n = { id: uid(), date: meta.date, lineup: meta.lineup, shots, scores, rolls, splits, leaves, marks, jarEvents, notes, poker, created: Date.now() };
       if (practice) n.kind = "practice";
+      if (Array.isArray(meta.teams) && meta.teams.length > 1) n.teams = meta.teams.map((t) => ({ name: t.name, ids: t.ids.filter(inLineup) }));
       await redis.hset(K.nights, { [n.id]: JSON.stringify(n) });
       for (const k of [K.live, K.liveTot, K.liveJar, K.liveNotes, K.liveShots, K.liveMeta, ...pokerKeys()]) await redis.del(k);
     } else if (action === "cancelNight") {
