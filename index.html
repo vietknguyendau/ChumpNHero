@@ -502,6 +502,15 @@ nav.bnav .ldot{position:absolute;top:-1px;right:-9px;width:7px;height:7px;border
 .pbig span{font-size:.82rem;font-weight:600;color:var(--muted)}
 .pbig b{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:3.4rem;line-height:1}
 .pcard .stats{margin:0}
+.jumpbar{position:sticky;top:0;z-index:30;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;margin:0 -16px 12px;background:var(--bg);border-bottom:1px solid var(--line);scrollbar-width:none;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.jumpbar::-webkit-scrollbar{display:none}
+.jump{flex:none;display:flex;flex-direction:column;align-items:flex-start;min-height:48px;justify-content:center;padding:6px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;position:relative;font:inherit;line-height:1.15}
+.jump b{font-size:.95rem}
+.jump small{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:700;font-size:.9rem;color:var(--muted)}
+.jump.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.jump.on small{color:var(--bg);opacity:.8}
+.jump .updot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.bcard{scroll-margin-top:84px}
 </style>
 </head>
 <body>
@@ -1727,6 +1736,9 @@ function vLive(){
   if(showScores){const t=curTurn(lg),any=LU().some(b=>getRolls(b.id,lg).length);
     h+=t?`<div class="upnow"><span>Up now: <b>${esc(nameOf(t.id))}</b>, frame ${t.frame+1}</span><span class="row" style="gap:12px">${padFor!==t.id?`<button class="btn" style="padding:8px 14px" data-frames="${t.id}" data-fg="${lg}">Score</button>`:''}<button class="linkbtn" data-skip="${t.id}" data-on="1">Skip ${esc(nameOf(t.id))} this game</button></span></div>`
       :any?`<div class="upnow done"><span>Game ${lg+1} is complete.</span></div>`:''}
+  if(LU().length>1){const t=showScores?curTurn(lg):null;
+    h+='<nav class="jumpbar" aria-label="Go to a bowler">'+LU().map(b=>{const x=showScores?gameScore(b.id,lg):null,up=t&&t.id===b.id;
+      return `<button class="jump${padFor===b.id?' on':''}" data-jump="${b.id}"${padFor===b.id?' aria-current="true"':''}>${up?'<i class="updot" aria-label="up now"></i>':''}<b>${esc(b.name)}</b>${x?`<small>${x.v}${x.complete?' final':' · F'+(nextBall(getRolls(b.id,lg)).frame+1)}</small>`:''}</button>`}).join('')+'</nav>'}
   h+=LU().map(card).join('');
   if(showScores)h+=`<label class="autosw"><input type="checkbox" id="autoSw" ${auto?'checked':''}> When scoring frames, jump to the next bowler after each frame</label>`;
   h+=pokerPanel();
@@ -1956,6 +1968,10 @@ function wire(){
   };
   // live night
   all('[data-g]',b=>b.onclick=()=>{lg=+b.dataset.g;deckUp=new Set();render()});
+  {const jb=root.querySelector('.jumpbar'),jo=jb&&jb.querySelector('.jump.on');if(jo)jb.scrollLeft=jo.offsetLeft-jb.clientWidth/2+jo.offsetWidth/2}
+  all('[data-jump]',b=>b.onclick=()=>{const id=b.dataset.jump;if(showScores){padFor=sel=id;deckUp=new Set()}render();
+    const c=$('card-'+id);if(c)c.scrollIntoView({behavior:'smooth',block:'start'});
+    const j=root.querySelector('.jump.on');if(j)j.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})});
   all('[data-frames]',b=>b.onclick=()=>{lg=+b.dataset.fg;padFor=sel=b.dataset.frames;deckUp=new Set();render()});
   if($('closePad'))$('closePad').onclick=()=>{padFor=null;deckUp=new Set();render()};
   all('[data-pins]',b=>b.onclick=()=>roll(+b.dataset.pins,undefined,b.dataset.mk));
