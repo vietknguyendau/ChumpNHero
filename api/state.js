@@ -52,7 +52,7 @@ function normalize(raw) {
   s.jar = jar;
   s.bigSplitPot = Boolean(raw.bigSplitPot);
   s.customJar = cleanCustom(raw.customJar);
-  s.pokerOn = raw.pokerOn !== false;
+  s.pokerOn = false; // Bowling poker is taken off for now: nothing is dealt, shown or charged.
   s.hdcp = cleanHdcp(raw.hdcp);
   // League-sheet checkpoints, so week-by-week history survives pasting a newer sheet.
   s.hdcpHistory = Array.isArray(raw.hdcpHistory) ? raw.hdcpHistory.filter((x) => x && /^\d{4}-\d{2}-\d{2}$/.test(x.asOf) && x.b).slice(-40) : [];
@@ -559,7 +559,6 @@ export default async function handler(req, res) {
       if (body.games !== undefined) cur.games = Math.max(1, Math.min(5, Math.round(+body.games || 3)));
       if (body.bigGame !== undefined && +body.bigGame >= 100 && +body.bigGame <= 300) cur.bigGame = Math.round(+body.bigGame);
       if (body.hdcp && typeof body.hdcp === "object") cur.hdcp = cleanHdcp({ ...cur.hdcp, ...body.hdcp });
-      if (body.pokerOn !== undefined) cur.pokerOn = Boolean(body.pokerOn);
       if (Array.isArray(body.customJar)) cur.customJar = cleanCustom(body.customJar);
       if (body.bigSplitPot !== undefined) cur.bigSplitPot = Boolean(body.bigSplitPot);
       if (body.jar && typeof body.jar === "object") {
@@ -580,7 +579,7 @@ export default async function handler(req, res) {
       const lineup = Array.isArray(body.lineup) ? body.lineup.filter((id, i, a) => roster.includes(id) && a.indexOf(id) === i) : roster;
       if (!lineup.length) return bad(res, "Pick at least one bowler for tonight");
       for (const k of pokerKeys()) await redis.del(k);
-      for (let g = 0; g < 5; g++) await redis.rpush(K.deck + g, ...newDeck());
+      if ((await getSettings()).pokerOn) for (let g = 0; g < 5; g++) await redis.rpush(K.deck + g, ...newDeck());
       await redis.set(K.liveMeta, JSON.stringify({ date, started: Date.now(), lineup }));
     } else if (action === "setRolls") {
       if (!(await redis.get(K.liveMeta))) return bad(res, "No night in progress. Start one first.");
@@ -703,6 +702,7 @@ export default async function handler(req, res) {
       await redis.hdel(K.liveJar, String(body.id || ""));
       if (gone && (gone.k === "splitConv" || gone.k === "bigSplitConv") && (await getSettings()).pokerOn) await pokerResync(gone.b, +gone.g);
     } else if (action === "pokerMark") {
+      return bad(res, "Bowling poker is turned off");
       // Card by tap, for games not scored frame by frame.
       if (!(await redis.get(K.liveMeta))) return bad(res, "No night in progress. Start one first.");
       const id = String(body.bowlerId || "").slice(0, 20), g = Math.round(+body.game), key = id + ":" + g;
@@ -714,6 +714,7 @@ export default async function handler(req, res) {
       if (+body.delta > 0) await trimOthers(g, id);
       await pokerResync(id, g);
     } else if (action === "pokerReveal") {
+      return bad(res, "Bowling poker is turned off");
       const meta = parse(await redis.get(K.liveMeta));
       if (!meta) return bad(res, "No night in progress");
       const g = Math.round(+body.game);
@@ -721,6 +722,7 @@ export default async function handler(req, res) {
       if (await redis.hget(K.poker, "r:" + g)) return bad(res, "That game’s hand has already been shown");
       await showdown(g, meta, await getSettings());
     } else if (action === "setPokerPin") {
+      return bad(res, "Bowling poker is turned off");
       const id = String(body.bowlerId || "").slice(0, 20), pin = String(body.pin || "");
       if (!(await redis.hget(K.bowlers, id))) return bad(res, "That bowler wasn't found");
       if (!/^\d{4,6}$/.test(pin)) return bad(res, "Use 4 to 6 digits");
@@ -733,9 +735,11 @@ export default async function handler(req, res) {
       const salt = crypto.randomBytes(12).toString("hex");
       await redis.hset(K.pins, { [id]: JSON.stringify({ salt, hash: hashPin(salt, pin), fails: 0, lock: 0 }) });
     } else if (action === "resetPokerPin") {
+      return bad(res, "Bowling poker is turned off");
       if (await redis.get(K.liveMeta)) return bad(res, "PINs can only be reset between nights, so nobody can peek at live cards");
       await redis.hdel(K.pins, String(body.bowlerId || ""));
     } else if (action === "pokerHand") {
+      return bad(res, "Bowling poker is turned off");
       // The only way a live hand leaves the server: the bowler's own PIN.
       const id = String(body.bowlerId || "").slice(0, 20);
       const c = await checkPin(id, body.pin);
@@ -747,6 +751,7 @@ export default async function handler(req, res) {
       }
       return res.status(200).json({ cards, tossed, auto });
     } else if (action === "pokerDiscard") {
+      return bad(res, "Bowling poker is turned off");
       // Toss cards down to 5. Needs the bowler's PIN, like seeing the hand.
       const id = String(body.bowlerId || "").slice(0, 20), g = Math.round(+body.game);
       const c = await checkPin(id, body.pin);
@@ -769,7 +774,7 @@ export default async function handler(req, res) {
       const { games, jar } = await getSettings();
       // Show down any poker hand still face down.
       const pk0 = (await redis.hgetall(K.poker)) || {}, sNow = await getSettings();
-      for (let g = 0; g < games; g++) if (!pk0["r:" + g] && Object.keys(pk0).some((f) => f.startsWith("h:" + g + ":") && (parse(pk0[f]).c || []).length)) await showdown(g, meta, sNow);
+      if (sNow.pokerOn) for (let g = 0; g < games; g++) if (!pk0["r:" + g] && Object.keys(pk0).some((f) => f.startsWith("h:" + g + ":") && (parse(pk0[f]).c || []).length)) await showdown(g, meta, sNow);
       const poker = {};
       for (const [f, v] of Object.entries((await redis.hgetall(K.poker)) || {})) if (f.startsWith("r:")) poker[f.slice(2)] = parse(v);
       const live = (await redis.hgetall(K.live)) || {};

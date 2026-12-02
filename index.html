@@ -412,7 +412,7 @@ details *,details *::before,details *::after{box-sizing:border-box}
 <div class="wrap" id="root"></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script>(()=>{
-let S={team:'Our Team',games:3,jar:{},bigSplitPot:false,customJar:[],pokerOn:true,pokerPins:[],bowlers:[],nights:[],live:null,pinRequired:false};
+let S={team:'Our Team',games:3,jar:{},bigSplitPot:false,customJar:[],pokerOn:false,pokerPins:[],bowlers:[],nights:[],live:null,pinRequired:false};
 const FINES=[
   {k:'gutter1',label:'Gutter ball, 1st ball',short:'Gutter 1st'},
   {k:'gutter2',label:'Gutter ball on a spare attempt',short:'Gutter 2nd'},
@@ -1475,7 +1475,7 @@ function vJar(){
   };
   h+=`<div class="rules"><div class="rhead"><b>Fines</b><span class="muted">Tossed in as soon as the ball returns</span></div>${FINES.map(row).join('')}${row(RULE.chump)}`;
   h+=`<div class="rhead"><b>Bounties</b><span class="muted">Pulled from the jar by the shooter</span></div>${BOUNTIES.map(row).join('')}`;
-  h+=`<div class="rhead"><b>Bowling poker</b><span class="muted">Strike 1 card, doubles and up 2, spare 1, split made 2; best hand each game takes the antes</span></div>`+(editJar?`<label class="rulerow edit"><span>Play bowling poker</span><input type="checkbox" id="pokerOnIn" ${S.pokerOn?'checked':''}></label>${row(RULE.pokerAnte)}`:S.pokerOn?row(RULE.pokerAnte):'<div class="rulerow"><span>Bowling poker</span><b>Off</b></div>');
+  // Bowling poker is taken off for now.
   const cs=customs();
   h+=`<div class="rhead"><b>Custom buttons</b><span class="muted">Your team’s own fines and bounties</span></div>`;
   h+=cs.length?cs.map(x=>editJar?`<label class="rulerow edit"><span><span class="kind ${x.fine?'f':'w'}">${x.fine?'Fine':'Bounty'}</span> ${esc(x.label)}</span><span class="amtin">$<input type="number" min="0" step="0.25" inputmode="decimal" data-cjar="${x.k}" value="${x.amt.toFixed(2)}"></span></label>`
@@ -1781,7 +1781,7 @@ function wire(){
   if($('saveJar'))$('saveJar').onclick=async()=>{
     const jar={};all('[data-jar]',i=>{jar[i.dataset.jar]=Math.max(0,Math.round((+i.value||0)*4)/4)});
     const customJar=(S.customJar||[]).map(x=>{const i=root.querySelector(`[data-cjar="${x.k}"]`);return Object.assign({},x,i?{amt:Math.max(0,Math.round((+i.value||0)*4)/4)}:{})});
-    if(await act({action:'settings',jar,customJar,bigSplitPot:$('potClean').checked,pokerOn:$('pokerOnIn').checked,bigGame:$('bigGameIn').value},'Jar amounts saved')){editJar=false;render()}
+    if(await act({action:'settings',jar,customJar,bigSplitPot:$('potClean').checked,bigGame:$('bigGameIn').value},'Jar amounts saved')){editJar=false;render()}
   };
   all('[data-ftype]',b=>b.onclick=()=>{newFine=b.dataset.ftype==='1';all('[data-ftype]',x=>x.setAttribute('aria-pressed',String(x.dataset.ftype===(newFine?'1':'0'))))});
   if($('addC')){const addC=()=>{
