@@ -7,10 +7,12 @@ const redis = new Redis({
   token: process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN,
 });
 
+// DATA_PREFIX keeps a second site (like a kids league) in its own space in the same database.
+const P = (String(process.env.DATA_PREFIX || "ch").replace(/[^a-zA-Z0-9_-]/g, "") || "ch") + ":";
 const K = {
-  bowlers: "ch:bowlers", nights: "ch:nights", settings: "ch:settings",
-  live: "ch:live", liveMeta: "ch:livemeta", liveTot: "ch:livetot", liveJar: "ch:livejar", liveNotes: "ch:livenotes", liveShots: "ch:liveshots",
-  poker: "ch:poker", pokerManual: "ch:pokermanual", pins: "ch:pins", deck: "ch:pdeck:",
+  bowlers: P + "bowlers", nights: P + "nights", settings: P + "settings",
+  live: P + "live", liveMeta: P + "livemeta", liveTot: P + "livetot", liveJar: P + "livejar", liveNotes: P + "livenotes", liveShots: P + "liveshots",
+  poker: P + "poker", pokerManual: P + "pokermanual", pins: P + "pins", deck: P + "pdeck:",
 };
 const DEFAULTS = { team: "Our Team", games: 3 };
 // Chump & Hero Jar amounts in dollars (editable in the app).
@@ -52,7 +54,8 @@ function normalize(raw) {
   s.jar = jar;
   s.bigSplitPot = Boolean(raw.bigSplitPot);
   s.customJar = cleanCustom(raw.customJar);
-  s.pokerOn = false; // Bowling poker is taken off for now: nothing is dealt, shown or charged.
+  s.pokerOn = false;
+  s.kidsMode = raw.kidsMode !== undefined ? Boolean(raw.kidsMode) : process.env.KIDS_MODE === "1"; // Bowling poker is taken off for now: nothing is dealt, shown or charged.
   s.hdcp = cleanHdcp(raw.hdcp);
   // League-sheet checkpoints, so week-by-week history survives pasting a newer sheet.
   s.hdcpHistory = Array.isArray(raw.hdcpHistory) ? raw.hdcpHistory.filter((x) => x && /^\d{4}-\d{2}-\d{2}$/.test(x.asOf) && x.b).slice(-40) : [];
@@ -268,6 +271,7 @@ async function readState() {
   return {
     ...normalize(parse(settings)),
     pinRequired: Boolean(process.env.TEAM_PIN),
+    viewPin: Boolean(process.env.VIEW_PIN),
     pokerPins: Object.keys(pinsRaw || {}),
     bowlers: values(bowlers).sort((a, b) => a.created - b.created),
     nights: values(nights),
@@ -459,6 +463,11 @@ const bad = (res, msg) => res.status(400).json({ error: msg });
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   try {
+    // VIEW_PIN: everyone needs it (or the team PIN) to see anything. Use it for a kids site.
+    const vp = process.env.VIEW_PIN;
+    if (vp && req.headers["x-view-pin"] !== vp && !(process.env.TEAM_PIN && req.headers["x-team-pin"] === process.env.TEAM_PIN)) {
+      return res.status(401).json({ error: "Wrong or missing view PIN", needViewPin: true });
+    }
     if (req.method === "GET") return res.status(200).json(await readState());
     if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
@@ -560,6 +569,7 @@ export default async function handler(req, res) {
       if (body.bigGame !== undefined && +body.bigGame >= 100 && +body.bigGame <= 300) cur.bigGame = Math.round(+body.bigGame);
       if (body.hdcp && typeof body.hdcp === "object") cur.hdcp = cleanHdcp({ ...cur.hdcp, ...body.hdcp });
       if (Array.isArray(body.customJar)) cur.customJar = cleanCustom(body.customJar);
+      if (body.kidsMode !== undefined) cur.kidsMode = Boolean(body.kidsMode);
       if (body.bigSplitPot !== undefined) cur.bigSplitPot = Boolean(body.bigSplitPot);
       if (body.jar && typeof body.jar === "object") {
         for (const k of Object.keys(DEFAULT_JAR)) {

@@ -284,6 +284,65 @@ td.jar small{display:block;font-size:.7rem;color:var(--muted);font-weight:600}
 .upnow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border-radius:12px;border:2px solid var(--btn);background:var(--tealSoft)}
 .upnow.done{border-color:var(--green);background:var(--greenSoft)}
 .waitturn{margin:4px 0 8px;padding:10px 12px;border-radius:10px;background:var(--goldSoft);font-size:.92rem}
+.vpin{min-height:70vh;display:flex;align-items:center;justify-content:center}
+.vpinbox{max-width:340px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;padding:24px;border:2px solid var(--line);border-radius:20px;background:var(--surface)}
+.vpinbox .logo{width:72px}
+.vpinbox h2{margin:0}
+.vpinbox input{text-align:center;font-size:1.4rem;letter-spacing:.3em}
+.vpinerr{color:var(--red);margin:0;font-weight:700}
+.kstage{border:3px solid var(--btn);border-radius:22px;padding:16px;margin:4px 0 14px;background:var(--surface)}
+.kstage.done{border-color:var(--green);text-align:center}
+.kturn{display:flex;flex-direction:column;font-family:"Bowlby One",Impact,sans-serif;font-size:clamp(1.6rem,8vw,2.3rem);line-height:1.05}
+.kturn small{font-family:Figtree,system-ui,sans-serif;font-size:1rem;color:var(--muted);font-weight:700;margin-top:4px}
+.kscore{display:flex;align-items:baseline;justify-content:space-between;margin:8px 0}
+.kscore span{color:var(--muted);font-weight:700}
+.kscore b{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;font-size:2.6rem;color:var(--gold)}
+.kframes .frames .fr .mk{height:30px}.kframes .frames .fr .mk span{font-size:1.05rem}.kframes .frames .fr .cum{font-size:1.1rem;min-height:34px;line-height:34px}
+.kpad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.kp{min-height:68px;border-radius:16px;border:3px solid var(--ink);background:var(--bg);color:var(--ink);font:800 1.7rem Figtree,system-ui,sans-serif;cursor:pointer;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.kp:active{transform:scale(.95)}
+.kp span{font-size:.9rem;opacity:.85;margin-top:2px}
+.kx,.ksp{grid-column:span 3;min-height:84px;font-size:1.9rem;color:#fff}
+.kx{background:var(--red);border-color:var(--red)}
+.ksp{background:var(--btn);border-color:var(--btn)}
+.kg,.km{font-size:1.15rem}
+.kg{border-color:var(--red)}
+.km{border-color:var(--line)}
+.kundo{padding:12px 22px;font-size:1.05rem}
+.kfoul{font-size:.9rem}
+.kgo{margin-top:10px;padding:14px 22px;font-size:1.1rem}
+.ktonight{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.kbadge{background:var(--goldSoft);border-radius:999px;padding:4px 10px;font-weight:800;font-size:.85rem}
+.kboard{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
+.krow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;text-align:left}
+.krow.up{border-color:var(--btn);background:var(--tealSoft)}
+.krow .kname{font-weight:800;font-size:1.05rem}
+.krow .kicons{flex:1;font-size:1rem;letter-spacing:2px}
+.krow b{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;font-size:1.4rem}
+.krow small{color:var(--muted);font-size:.72rem;margin-left:-6px}
+details.coach{margin-top:6px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:12px 6px;border-radius:16px;border:2px dashed var(--line);color:var(--muted)}
+.badge .bicon{font-size:1.8rem;filter:grayscale(1);opacity:.6}
+.badge b{font-size:.85rem}
+.badge small{font-size:.7rem;line-height:1.2}
+.badge.got{border:2px solid var(--gold);background:var(--goldSoft);color:var(--ink)}
+.badge.got .bicon{filter:none;opacity:1}
+.pbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.pb{display:flex;flex-direction:column;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--surface)}
+.pb span{font-size:.8rem;color:var(--muted)}
+.pb b{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;font-size:1.6rem;line-height:1.1}
+.pb small{font-size:.72rem;color:var(--muted)}
+#cele{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;pointer-events:auto;overflow:hidden}
+.celebox{background:var(--surface);border:3px solid var(--gold);border-radius:22px;padding:18px 20px;max-width:340px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:12px;animation:pop .35s ease-out}
+.celeline{display:flex;gap:12px;align-items:center}
+.celeline>span{font-size:2.4rem}
+.celeline b{display:block;font-size:1.15rem}
+.celeline small{color:var(--muted)}
+.conf{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{top:105%;transform:rotate(540deg)}}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.celebox{animation:none}.conf{display:none}}
 .warnbox{margin:0 0 10px;border-left:4px solid var(--red);background:var(--redSoft);border-radius:0 10px 10px 0;padding:10px 12px;font-size:.9rem}
 .wk tr.noscore td{color:var(--muted);font-style:italic;text-align:left}
 .wk tr.noscore td.name{font-style:normal;color:var(--ink)}
@@ -616,10 +675,16 @@ function bestHand(cards){
 
 
 // ---- server ----
+// View PIN (kids site): needed just to see the team's data. Remembered on this phone.
+let needView=false,viewErr='';
+const getViewPin=()=>{try{return localStorage.getItem('ch-vpin')||''}catch(e){return ''}};
+const setViewPin=p=>{try{localStorage.setItem('ch-vpin',p)}catch(e){}};
+const hdrs=()=>({'Content-Type':'application/json','x-team-pin':getPin(),'x-view-pin':getViewPin()});
 async function post(payload,retried){
   try{
-    const r=await fetch('/api/state',{method:'POST',headers:{'Content-Type':'application/json','x-team-pin':getPin()},body:JSON.stringify(payload)});
+    const r=await fetch('/api/state',{method:'POST',headers:hdrs(),body:JSON.stringify(payload)});
     const d=await r.json().catch(()=>({}));
+    if(r.status===401&&d.needViewPin){needView=true;render();return {ok:false,d:{error:'Enter the view PIN first.'}}}
     if(r.status===401&&!retried){const p=prompt('Enter your team PIN to save');if(p){setPin(p.trim());return post(payload,true)}return {ok:false,d:{error:'Saving needs the team PIN.'}}}
     return {ok:r.ok,d};
   }catch(e){return {ok:false,d:{error:'No connection. Try again.'}}}
@@ -638,8 +703,10 @@ async function quiet(payload,errMsg){
 }
 async function load(){
   try{
-    const r=await fetch('/api/state',{cache:'no-store'});if(!r.ok)throw 0;
-    const d=await r.json();
+    const r=await fetch('/api/state',{cache:'no-store',headers:hdrs()});
+    if(r.status===401){const d=await r.json().catch(()=>({}));if(d.needViewPin){viewErr=needView&&getViewPin()?'That PIN didn’t work. Try again.':'';needView=true;loaded=false;render();return}}
+    if(!r.ok)throw 0;
+    const d=await r.json();needView=false;viewErr='';
     if(root.querySelector('.grid'))draft=readDraft();
     S=d;loaded=true;loadError=false;render();pkRefresh();
   }catch(e){loadError=true;if(!loaded)render()}
@@ -668,14 +735,16 @@ function advance(){
 function roll(n,mask,mk){
   const r=getRolls(sel,lg).slice(),nb=nextBall(r);
   if(nb.done||n>nb.max)return;
+  const cheerBefore=S.kidsMode?kidSnap(sel):null,cheerId=sel;
   const before=autoJar(r,getLeaves(sel,lg),getMarks(sel,lg)).length;
   const L=getLeaves(sel,lg).slice(0,r.length),M=getMarks(sel,lg).slice(0,r.length);
   r.push(n);L[r.length-1]=typeof mask==='number'?mask:null;M[r.length-1]=n===0?(mk||'m'):null;deckUp=new Set();
   setRolls(sel,lg,r,L,M);
+  if(cheerBefore)kidCheer(cheerId,cheerBefore,r);
   const fresh=autoJar(r,L,M).slice(before).filter(e=>amt(e.k)>0||(e.k==='bigSplitConv'&&S.bigSplitPot));
   const done=scoreGame(r);
   if(done.complete&&done.total>=bigGame()&&amt('game200')>0)fresh.push({k:'game200'});
-  if(fresh.length)toast(fresh.map(e=>{const R=ruleOf(e.k);return `${R.short}! ${R.fine?'Pay':'Collect'} ${e.k==='bigSplitConv'&&S.bigSplitPot?'the jar':money(amt(e.k))}`}).join('  ·  ')+' (auto)');
+  if(fresh.length&&!S.kidsMode)toast(fresh.map(e=>{const R=ruleOf(e.k);return `${R.short}! ${R.fine?'Pay':'Collect'} ${e.k==='bigSplitConv'&&S.bigSplitPot?'the jar':money(amt(e.k))}`}).join('  ·  ')+' (auto)');
   const after=nextBall(r);
   if(auto&&(after.done||after.frame!==nb.frame)){advance();render();const c=$('card-'+sel);if(c)c.scrollIntoView({behavior:'smooth',block:'start'});return}
   render();
@@ -952,6 +1021,7 @@ function vStats(){
   const cr=S.bowlers.map(b=>({b,c:cornerStats(b.id)})).filter(o=>o.c.att);
   if(cr.length)h+=`<h2 style="margin-top:4px">Corner pins</h2><div class="tablewrap"><table><thead><tr><th>Bowler</th><th>Pin</th><th>Made</th><th>Rate</th></tr></thead><tbody>${cr.sort((a,b)=>b.c.made/b.c.att-a.c.made/a.c.att).map(({b,c})=>`<tr><td class="name">${esc(b.name)} ${handBadge(b.id)}</td><td>${c.pin}</td><td>${c.made} of ${c.att}</td><td><b>${pct(c.made,c.att)}</b></td></tr>`).join('')}</tbody></table></div><p class="hint">Righties: single 10-pin spares. Lefties: single 7-pin spares.</p>`;
   h+='<div class="chips" style="margin-top:14px">'+S.bowlers.map(b=>`<button class="chip" data-stat="${b.id}" aria-pressed="${b.id===statsFor}">${esc(b.name)}</button>`).join('')+'</div>';
+  if(S.kidsMode)h+=kidsProfileHtml(statsFor);
   const rk=bowlerRacks(statsFor);
   if(!rk.length)return h+avgHistory(statsFor)+'<div class="empty"><p><b>No frames yet.</b></p><p>Stats come from games scored frame by frame. On bowl night, turn on “Track scores and frames” and score a game by frames. Use the pin deck for split and pin-by-pin stats.</p></div>'+journal();
   const s=statsOf(rk),al=alertsOf(rk);
@@ -1194,6 +1264,127 @@ function pokerPanel(){
   <button class="btn ghost" style="padding:8px 14px" data-pkshow="${lg}" ${any?'':'disabled'}>Showdown game ${lg+1}</button><span class="muted" style="font-size:.8rem;margin-left:8px">Any hand still face down shows when you finish the night.</span></div>`;
 }
 
+
+// ---- Kids mode: badges, personal bests, big scoring screen ----
+const BADGES=[
+  {k:'strike',icon:'🎳',name:'First Strike',desc:'Bowl a strike'},
+  {k:'spare',icon:'✨',name:'First Spare',desc:'Pick up a spare'},
+  {k:'double',icon:'⚡',name:'Double',desc:'Two strikes in a row'},
+  {k:'turkey',icon:'🦃',name:'Turkey',desc:'Three strikes in a row'},
+  {k:'hambone',icon:'🍖',name:'Hambone',desc:'Four strikes in a row'},
+  {k:'spares5',icon:'🔁',name:'Spare Machine',desc:'5 spares in one game'},
+  {k:'clean',icon:'🧼',name:'Clean Game',desc:'A strike or spare in every frame'},
+  {k:'nogutter',icon:'🛡️',name:'No Gutters',desc:'A whole game with no gutter balls'},
+  {k:'split',icon:'🪓',name:'Split Buster',desc:'Pick up a split'},
+  {k:'g100',icon:'💯',name:'100 Club',desc:'Bowl a 100 game'},
+  {k:'g150',icon:'🚀',name:'150 Club',desc:'Bowl a 150 game'},
+  {k:'g200',icon:'👑',name:'200 Club',desc:'Bowl a 200 game'},
+  {k:'onfire',icon:'🔥',name:'On Fire',desc:'Beat your average by 25 pins'}];
+const BADGE=Object.fromEntries(BADGES.map(b=>[b.k,b]));
+// Facts about one game from its rolls (M = how each 0 happened, L = pin-deck leaves).
+function gameFacts(r,M,L){
+  r=r||[];M=M||[];L=L||[];let strikes=0,spares=0,streak=0,maxStreak=0,split=false;const marked=Array(10).fill(false),fr=frameOfRolls(r);
+  for(let i=0;i<r.length;i++){
+    const st=nextBall(r.slice(0,i)).max,first=st===10,f=fr[i];
+    if(first){if(r[i]===10){strikes++;streak++;maxStreak=Math.max(maxStreak,streak);if(f<9||!marked[9])marked[f]=true}else streak=0}
+    else if(r[i]===st){spares++;if(f<9||!marked[9])marked[f]=true;if(typeof L[i-1]==='number'&&isSplit(L[i-1]))split=true}
+  }
+  const t=tenthRolls(r);marked[9]=t.length>=2&&(t[0]===10||t[0]+t[1]===10);
+  const sc=scoreGame(r);
+  return {strikes,spares,maxStreak,split,complete:sc.complete,score:sc.total,clean:sc.complete&&marked.every(Boolean),
+    noGutter:sc.complete&&!M.includes('g')&&(M.some(x=>x)||!r.includes(0))};
+}
+// Every game a bowler has bowled, oldest first: saved nights, then tonight.
+function kidGames(id){
+  const out=[];
+  S.nights.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.created-b.created).forEach(n=>{
+    for(let g=0;g<5;g++){
+      const r=n.rolls&&n.rolls[id]&&n.rolls[id][g],sc=n.scores&&n.scores[id]&&n.scores[id][g];
+      if(!r&&typeof sc!=='number')continue;
+      out.push({date:n.date,night:n.id,g,r:r||null,score:typeof sc==='number'?sc:null,M:n.marks&&n.marks[id]&&n.marks[id][g],L:n.leaves&&n.leaves[id]&&n.leaves[id][g],
+        tap:(n.jarEvents||[]).some(e=>e.b===id&&+e.g===g&&(e.k==='splitConv'||e.k==='bigSplitConv')),avg:avgOf(id,n).avg});
+    }
+  });
+  if(S.live)for(let g=0;g<S.games;g++){
+    const r=getRolls(id,g),x=gameScore(id,g);if(!r.length&&!x)continue;
+    out.push({date:S.live.date,night:'live',g,r:r.length?r:null,score:x&&x.complete?x.v:null,M:getMarks(id,g),L:getLeaves(id,g),
+      tap:liveJar().some(e=>e.b===id&&+e.g===g&&!e.auto&&(e.k==='splitConv'||e.k==='bigSplitConv')),avg:avgOf(id).avg,live:true});
+  }
+  return out;
+}
+function earnedIn(gm){
+  const e=new Set(),f=gm.r?gameFacts(gm.r,gm.M,gm.L):null,s=gm.score;
+  if(f){if(f.strikes)e.add('strike');if(f.spares)e.add('spare');if(f.maxStreak>=2)e.add('double');if(f.maxStreak>=3)e.add('turkey');if(f.maxStreak>=4)e.add('hambone');
+    if(f.spares>=5)e.add('spares5');if(f.clean)e.add('clean');if(f.noGutter)e.add('nogutter');if(f.split)e.add('split')}
+  if(gm.tap)e.add('split');
+  if(typeof s==='number'){if(s>=100)e.add('g100');if(s>=150)e.add('g150');if(s>=200)e.add('g200');if(gm.avg!==null&&gm.avg!==undefined&&s>=gm.avg+25)e.add('onfire')}
+  return e;
+}
+function kidProfile(id){
+  const gs=kidGames(id),badges={},pb={game:null,series:null,strikes:null,spares:null,streak:null},series={};
+  const best=(k,v,date)=>{if(v===null||v===undefined)return;if(!pb[k]||v>pb[k].v)pb[k]={v,date}};
+  gs.forEach(gm=>{
+    earnedIn(gm).forEach(k=>{const b=badges[k]=badges[k]||{count:0,first:gm.date,live:false};b.count++;if(gm.live)b.live=true});
+    if(typeof gm.score==='number'){best('game',gm.score,gm.date);series[gm.night]=(series[gm.night]||{v:0,date:gm.date});series[gm.night].v+=gm.score}
+    if(gm.r){const f=gameFacts(gm.r,gm.M,gm.L);if(f.complete){best('strikes',f.strikes,gm.date);best('spares',f.spares,gm.date)}best('streak',f.maxStreak||null,gm.date)}
+  });
+  Object.values(series).forEach(x=>best('series',x.v,x.date));
+  return {badges,pb,games:gs.length};
+}
+function kidsProfileHtml(id){
+  const p=kidProfile(id),got=BADGES.filter(b=>p.badges[b.k]).length;
+  const pbRow=(label,x,unit)=>`<div class="pb"><span>${label}</span><b>${x?x.v+(unit||''):'–'}</b><small>${x?esc(fmtDate(x.date).replace(/, \d{4}$/,'')):''}</small></div>`;
+  return `<h2>${esc(nameOf(id))}’s badges <small class="muted">${got} of ${BADGES.length}</small></h2>
+  <div class="badges">${BADGES.map(b=>{const e=p.badges[b.k];return `<div class="badge${e?' got':''}" title="${esc(b.desc)}"><span class="bicon" aria-hidden="true">${e?b.icon:'🔒'}</span><b>${esc(b.name)}</b><small>${e?(e.count>1?`×${e.count}`:esc(fmtDate(e.first).replace(/, \d{4}$/,''))):esc(b.desc)}</small></div>`}).join('')}</div>
+  <h2>Personal bests</h2><div class="pbs">${pbRow('High game',p.pb.game)}${pbRow('High series',p.pb.series)}${pbRow('Most strikes in a game',p.pb.strikes)}${pbRow('Most spares in a game',p.pb.spares)}${pbRow('Strikes in a row',p.pb.streak)}</div>`;
+}
+// Celebrate a first-time badge or a new personal best: one big moment, then it gets out of the way.
+function celebrate(lines){
+  const old=document.getElementById('cele');if(old)old.remove();
+  const d=document.createElement('div');d.id='cele';d.setAttribute('role','status');
+  d.innerHTML=`<div class="celebox">${lines.map(l=>`<div class="celeline"><span aria-hidden="true">${l.icon}</span><div><b>${esc(l.title)}</b><small>${esc(l.sub)}</small></div></div>`).join('')}</div>`;
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){const cols=['#FFC93D','#4F77FF','#FF5C6C','#43D68C','#F7F7FB'];for(let i=0;i<42;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'%';c.style.background=cols[i%cols.length];c.style.animationDelay=(Math.random()*.4)+'s';c.style.transform=`rotate(${Math.random()*360}deg)`;d.appendChild(c)}}
+  document.body.appendChild(d);d.onclick=()=>d.remove();setTimeout(()=>{if(d.parentNode)d.remove()},2800);
+}
+function kidSnap(id){const p=kidProfile(id);return {b:Object.fromEntries(Object.entries(p.badges).map(([k,v])=>[k,v.count])),pb:p.pb.game?p.pb.game.v:null,games:p.games}}
+function kidCheer(id,before,r){
+  if(!S.kidsMode)return;
+  const after=kidSnap(id),lines=[];
+  BADGES.forEach(b=>{if(after.b[b.k]&&!before.b[b.k])lines.push({icon:b.icon,title:`${nameOf(id)} earned ${b.name}!`,sub:b.desc})});
+  const sc=scoreGame(r);
+  if(sc.complete&&before.pb!==null&&after.pb!==null&&after.pb>before.pb)lines.push({icon:'🏆',title:`New personal best: ${after.pb}!`,sub:`${nameOf(id)} beat their old high game of ${before.pb}`});
+  if(lines.length)celebrate(lines.slice(0,3));
+}
+function tonightBadges(id){const s=new Set();kidGames(id).filter(g=>g.live).forEach(g=>earnedIn(g).forEach(k=>s.add(k)));return BADGES.filter(b=>s.has(b.k))}
+function kidsStage(){
+  const t=curTurn(lg);
+  if(!t){const any=LU().some(b=>getRolls(b.id,lg).length);if(!any)return '';
+    return `<div class="kstage done"><div class="kturn">Game ${lg+1} is done! <span aria-hidden="true">🎉</span></div>${lg<S.games-1?`<button class="btn kgo" data-g="${lg+1}">Start game ${lg+2}</button>`:'<p class="muted">Great bowling, everyone. A coach can tap Finish night below.</p>'}</div>`}
+  const id=padFor||t.id;sel=id;
+  const r=getRolls(id,lg),nb=nextBall(r),sc=scoreGame(r);
+  let pad='';
+  if(!nb.done){
+    const first=nb.max===10;
+    pad+=first?`<button class="kp kx" data-pins="10">Strike!<span>X</span></button>`:`<button class="kp ksp" data-pins="${nb.max}">Spare!<span>/</span></button>`;
+    for(let n=1;n<nb.max;n++)pad+=`<button class="kp" data-pins="${n}">${n}</button>`;
+    pad+=`<button class="kp kg" data-pins="0" data-mk="g">Gutter</button><button class="kp km" data-pins="0" data-mk="m">Missed</button>`;
+  }
+  const tb=tonightBadges(id);
+  return `<div class="kstage"><div class="kturn"><span>${esc(nameOf(id))}’s turn</span><small>Frame ${nb.done?10:nb.frame+1}${nb.done?'':`, ball ${nb.ball+1}`}</small></div>
+  <div class="kscore"><span>Game ${lg+1}${!sc.complete&&r.length&&sc.thru<frameOfRolls(r).slice(-1)[0]+1?' <small class="muted">(waiting on bonus)</small>':''}</span><b>${sc.thru||sc.complete?sc.total:'–'}</b></div>
+  <div class="kframes">${sheet(sc,nb,false,r,getLeaves(id,lg),getMarks(id,lg))}</div>
+  ${nb.done?'<p class="muted">Game done!</p>':id!==t.id?`<p class="waitturn">${esc(nameOf(t.id))} is up. ${esc(nameOf(id))} goes after them in frame ${nb.frame+1}.</p>`:`<div class="kpad">${pad}</div>`}
+  <div class="row" style="justify-content:space-between;margin-top:10px;align-items:center"><button class="btn ghost kundo" data-kundo="${id}" ${r.length?'':'disabled'}>Undo</button>
+  <span class="kfoul"><button class="linkbtn" data-pins="0" data-mk="f">Foul</button>${padFor&&padFor!==t.id?` · <button class="linkbtn" data-kback="1">Back to ${esc(nameOf(t.id))}</button>`:''}</span></div>
+  ${tb.length?`<div class="ktonight">${tb.map(b=>`<span class="kbadge" title="${esc(b.desc)}">${b.icon} ${esc(b.name)}</span>`).join('')}</div>`:''}</div>`;
+}
+function kidsBoard(){
+  const t=curTurn(lg);
+  return `<div class="kboard">${LU().map((b,i)=>{const x=gameScore(b.id,lg),tb=tonightBadges(b.id);
+    return `<button class="krow${t&&t.id===b.id?' up':''}" data-kpick="${b.id}"><span class="onum">${i+1}</span><span class="kname">${esc(b.name)}</span><span class="kicons" aria-label="${tb.length} badges tonight">${tb.map(x=>x.icon).join('')}</span><b>${x&&(x.complete||x.thru)?x.v:'–'}</b>${x&&!x.complete&&x.thru?`<small>thru ${x.thru}</small>`:''}</button>`}).join('')}</div>`;
+}
+
 // ---- Chump & Hero ----
 function judge(night){
   const out=[];
@@ -1218,8 +1409,14 @@ const LOGO=`<svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><g transfor
 const pinSvg='<svg viewBox="0 0 40 80" aria-hidden="true"><path fill="currentColor" d="M20 2c5 0 7 5 7 10 0 4-2 7-2 10 0 5 9 14 9 32 0 12-6 24-14 24S6 66 6 54c0-18 9-27 9-32 0-3-2-6-2-10 0-5 2-10 7-10z"/></svg>';
 
 // ---- views ----
+function viewPinScreen(){
+  return `<div class="vpin"><div class="vpinbox">${LOGO}<h2>This team is private</h2><p class="muted">Enter the view PIN from your coach to see scores and stats.</p>
+  <input type="password" inputmode="numeric" autocomplete="off" id="vpinIn" placeholder="View PIN" aria-label="View PIN">
+  ${viewErr?`<p class="vpinerr" role="alert">${esc(viewErr)}</p>`:''}<button class="btn" id="vpinGo">Open</button></div></div>`;
+}
 function render(){
   if(dragging){renderLater=true;return}
+  if(needView){root.innerHTML=viewPinScreen();const go=()=>{const v=$('vpinIn').value.trim();if(!v)return;setViewPin(v);load()};$('vpinGo').onclick=go;$('vpinIn').onkeydown=e=>{if(e.key==='Enter')go()};$('vpinIn').focus();return}
   let h=`<header class="top"><div class="brand">${LOGO}<div><h1>Chump <span class="amp">&amp;</span> Hero</h1><button class="teamname" id="renameTeam" aria-label="Rename team">${esc(S.team)}</button></div></div><div class="mode">${loaded?(S.live?'<span class="dot"></span>Live night':'Shared with your team'):loadError?'Can’t reach the server':'Loading…'}</div></header>`;
   h+='<nav class="tabs" role="tablist">'+[['tonight','Bowl night'],['standings','Standings'],['stats','Stats'],['jar','Jar'],['history','History'],['team','Team']].map(t=>`<button role="tab" data-view="${t[0]}" aria-selected="${view===t[0]}">${t[1]}</button>`).join('')+'</nav>';
   if(!loaded)h+=loadError?'<div class="empty"><p><b>Couldn’t load your team’s data.</b></p><p>Check your connection, or make sure the database is connected in Vercel.</p><button class="btn" id="retry">Try again</button></div>':'<div class="empty">Loading scores…</div>';
@@ -1438,8 +1635,15 @@ function vLive(){
   if(padFor&&!LU().some(b=>b.id===padFor))padFor=null;
   sel=padFor;
   const bal=jarBalance();
-  let h=`<div class="livebar"><div><div class="muted" style="font-size:.85rem">Bowling now</div><div class="date">${esc(fmtDate(L.date))}</div></div><div class="jarnow"><span>${bal<0?'Jar is short':'Jar now'}</span><b class="${bal<0?'neg':''}">${money(bal)}</b></div></div>`;
+  if(S.kidsMode){showScores=true;deck=false}
+  let h=`<div class="livebar"><div><div class="muted" style="font-size:.85rem">Bowling now</div><div class="date">${esc(fmtDate(L.date))}</div></div>${S.kidsMode?'':`<div class="jarnow"><span>${bal<0?'Jar is short':'Jar now'}</span><b class="${bal<0?'neg':''}">${money(bal)}</b></div>`}</div>`;
   h+='<div class="gtabs" role="tablist" aria-label="Current game">'+Array.from({length:S.games},(_,g)=>`<button role="tab" data-g="${g}" aria-selected="${g===lg}">Game ${g+1}${showScores?`<small>Team ${teamGame(g)}</small>`:''}</button>`).join('')+'</div>';
+  if(S.kidsMode){
+    h+=lineupBlock()+kidsStage()+kidsBoard();
+    h+=`<details class="lanesbox coach" id="coachBox" ${openNotes.coach?'open':''}><summary>Coach tools<span class="nsum">Each bowler’s card, lanes, notes${S.jar&&Object.values(S.jar).some(v=>v>0)?', the jar':''}</span></summary>${lanesBlock()}${LU().map(card).join('')}${liveLog()}${board()}</details>`;
+    h+=`<div class="row" style="margin-top:18px;justify-content:space-between"><button class="btn" id="finishLive">Finish night</button><button class="linkbtn danger" id="cancelLive">Discard this night</button></div>`;
+    return h;
+  }
   h+=lanesBlock();
   h+=`<label class="autosw" style="margin:0 0 14px"><input type="checkbox" id="scoreSw" ${showScores?'checked':''}> Track scores and frames (needed for Stats)</label>`;
   h+=lineupBlock();
@@ -1585,7 +1789,7 @@ function pinSection(){
 function vTeam(){
   const list=S.bowlers.length?S.bowlers.map(b=>`<div class="bowler"><span>${esc(b.name)}</span><span class="row" style="gap:10px;flex-wrap:nowrap"><span class="seg handseg" role="group" aria-label="${esc(b.name)} bowls"><button data-hand="R" data-b="${b.id}" aria-pressed="${b.hand==='R'}">Righty</button><button data-hand="L" data-b="${b.id}" aria-pressed="${b.hand==='L'}">Lefty</button></span><button class="btn danger" data-rm="${b.id}">Remove</button></span></div>`).join(''):'<p class="muted">No bowlers yet.</p>';
   return `<h2 style="margin-top:4px">Roster</h2><p class="hint" style="margin-top:0">Everyone on the team, subs included. You pick who’s bowling each night on the Bowl night tab.</p>${list}<div class="row" style="margin-top:14px"><input type="text" id="newName" placeholder="Bowler name" maxlength="30" style="flex:1;min-width:160px"><button class="btn" id="addB">Add bowler</button></div>`+
-    `${S.pokerOn?pinSection():''}${hdcpSection()}<h2>League settings</h2><label class="field" style="max-width:220px">Games per night<input type="number" id="setGames" min="1" max="5" value="${S.games}"></label><p class="hint">Saves as soon as you change it. Jar fines and bounties are set on the Jar tab.</p>`+
+    `${S.pokerOn?pinSection():''}${hdcpSection()}<h2>League settings</h2><label class="autosw" style="margin:0 0 12px"><input type="checkbox" id="kidsSw" ${S.kidsMode?'checked':''}> Kids mode: big scoring screen, badges and personal bests</label><label class="field" style="max-width:220px">Games per night<input type="number" id="setGames" min="1" max="5" value="${S.games}"></label><p class="hint">Saves as soon as you change it. Jar fines and bounties are set on the Jar tab.</p>`+
     (S.pinRequired?`<h2>Team PIN</h2><p class="hint" style="margin-top:0">Your team requires a PIN to make changes. This phone asks for it the first time you save. Use this if the PIN changed.</p><button class="btn ghost" id="changePin">Change PIN on this phone</button>`:'');
 }
 function readDraft(){
@@ -1609,6 +1813,11 @@ function wire(){
   all('[data-picklast]',b=>b.onclick=()=>{const last=S.nights.slice().sort((a,c)=>c.date.localeCompare(a.date)||c.created-a.created).find(n=>Array.isArray(n.lineup));if(last){pick=new Set(last.lineup.filter(id=>S.bowlers.some(x=>x.id===id)));render()}});
   if($('lineupBox'))$('lineupBox').ontoggle=()=>{openNotes.lineup=$('lineupBox').open};
   wireDrag();
+  if($('kidsSw'))$('kidsSw').onchange=()=>act({action:'settings',kidsMode:$('kidsSw').checked},$('kidsSw').checked?'Kids mode is on':'Kids mode is off');
+  if($('coachBox'))$('coachBox').ontoggle=()=>{openNotes.coach=$('coachBox').open};
+  all('[data-kundo]',x=>x.onclick=()=>{const id=x.dataset.kundo,r=getRolls(id,lg);if(r.length){setRolls(id,lg,r.slice(0,-1));render()}});
+  all('[data-kpick]',x=>x.onclick=()=>{const id=x.dataset.kpick,t=curTurn(lg);padFor=t&&t.id===id?null:id;render();const s=root.querySelector('.kstage');if(s)s.scrollIntoView({behavior:'smooth',block:'start'})});
+  all('[data-kback]',x=>x.onclick=()=>{padFor=null;render()});
   all('[data-dout]',x=>x.onclick=()=>{const id=x.dataset.dout;
     if(x.dataset.ctx==='pick'){pick.delete(id);render();return}
     const on=LU().map(b=>b.id);if(on.length===1){toast('Keep at least one bowler in tonight’s lineup.');return}
