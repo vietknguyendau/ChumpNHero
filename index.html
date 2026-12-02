@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PinCulture</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23D92332'/%3E%3Cg transform='translate(19 6) scale(.52)'%3E%3Cpath d='M20 2C26.2 2 28.4 7.6 27.9 13.2C27.4 18.6 24.6 22.4 24.6 27.6C24.6 33.4 33.4 41.6 33.4 60.4C33.4 77.6 28.6 92.8 26.4 98H13.6C11.4 92.8 6.6 77.6 6.6 60.4C6.6 41.6 15.4 33.4 15.4 27.6C15.4 22.4 12.6 18.6 12.1 13.2C11.6 7.6 13.8 2 20 2Z' fill='white'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 <meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,13 +44,13 @@
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
-.wrap{max-width:680px;margin:0 auto;padding:20px 16px 96px}
+.wrap{max-width:680px;margin:0 auto;padding:16px 16px calc(112px + env(safe-area-inset-bottom,0px))}
 h1,h2,.display{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;letter-spacing:.01em;margin:0}
-header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:8px 0 18px;border-bottom:3px solid var(--ink)}
-header.top h1{font-size:clamp(2rem,10vw,3.1rem);line-height:.95;white-space:nowrap;letter-spacing:.01em}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 14px;border-bottom:1px solid var(--line)}
+header.top h1{font-size:clamp(1.7rem,8vw,2.4rem);line-height:.95;white-space:nowrap;letter-spacing:.01em}
 header.top h1 .i{display:inline-block;height:.78em;width:.3em;vertical-align:-.02em;margin:0 .02em}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:clamp(48px,12vw,68px);height:auto;flex:none}
+.logo{width:clamp(40px,10vw,52px);height:auto;flex:none}
 .teamname{font-weight:800;color:var(--teal);font-size:1rem;margin-top:6px;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;text-align:left}
 .mode{font-size:.78rem;color:var(--muted);text-align:right}
 nav.tabs{display:flex;gap:6px;margin:18px 0 20px;overflow-x:auto}
@@ -83,21 +83,21 @@ input:focus{border-color:var(--teal);outline:none}
 
 /* Standings */
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.tablewrap{overflow-x:auto;border:2px solid var(--ink);border-radius:16px;background:var(--surface)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
 th,td{padding:11px 10px;text-align:right;white-space:nowrap}
-th{font-size:.8rem;color:var(--muted);font-weight:600;border-bottom:2px solid var(--ink)}
+th{font-size:.8rem;color:var(--muted);font-weight:600;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
 tbody tr+tr td{border-top:1px solid var(--line)}
 td.name{font-weight:800}
 .pill{display:inline-block;min-width:2em;text-align:center;border-radius:999px;padding:1px 8px;font-weight:800}
 .pill.h{background:var(--goldSoft);color:var(--ink)}
-.pill.c{background:var(--redSoft);color:var(--ink)}
+.pill.c{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
 .net.pos{color:var(--green);font-weight:800}
 .net.neg{color:var(--fine);font-weight:800}
 h2{font-size:1.35rem;margin:26px 0 12px}
 
 /* Score entry: the lane */
-.lane{background:var(--lane);border-radius:18px;padding:14px;border:2px solid var(--line)}
+.lane{background:var(--surface);border-radius:18px;padding:14px;border:1px solid var(--line)}
 .grid{display:grid;gap:8px;align-items:center}
 .grid .hd{font-size:.8rem;color:var(--muted);font-weight:600;text-align:center}
 .grid .bn{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -137,7 +137,7 @@ h2{font-size:1.35rem;margin:26px 0 12px}
 .chip{border:2px solid var(--line);border-radius:999px;padding:7px 12px;background:var(--surface);font-weight:800;white-space:nowrap;cursor:pointer;display:flex;gap:8px;align-items:center}
 .chip span{font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
 .chip[aria-pressed="true"]{border-color:var(--teal);background:var(--tealSoft)}
-.frames{display:grid;grid-template-columns:repeat(9,1fr) 1.5fr;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--surface)}
+.frames{display:grid;grid-template-columns:repeat(9,1fr) 1.5fr;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--surface)}
 .fr{border-left:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
 .fr:first-child{border-left:0}
 .fr .no{font-size:.66rem;color:var(--muted);text-align:center;border-bottom:1px solid var(--line);line-height:1.6}
@@ -150,16 +150,16 @@ h2{font-size:1.35rem;margin:26px 0 12px}
 .fr.cur{background:var(--goldSoft)}
 .frames.small .fr .mk{height:18px}.frames.small .fr .mk span{font-size:.72rem}.frames.small .fr .cum{min-height:22px;line-height:22px;font-size:.8rem}.frames.small .fr .no{display:none}
 .pad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.pad button{padding:15px 0;font:800 1.3rem Inter,system-ui,sans-serif;border-radius:12px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation}
+.pad button{padding:15px 0;min-height:56px;font:800 1.5rem "Barlow Condensed",Inter,system-ui,sans-serif;border-radius:14px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);cursor:pointer;touch-action:manipulation}
 .pad button:active:not(:disabled){transform:scale(.96)}
 .pad .strike{background:var(--red);border-color:var(--red);color:#fff}
-.pad .spare{background:var(--btn);border-color:var(--btn);color:#fff}
+.pad .spare{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .pad .wide{grid-column:span 2}
 .pad .zero{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:8px 0}
 .pad .zero small{font-size:.62rem;font-weight:700;color:var(--muted)}
-.pad .gut{border-color:var(--red)}.pad .foul{border-color:var(--gold)}
+.pad .gut,.pad .foul{border-color:var(--ink)}
 .deckzero{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:.88rem}
-.cb.gut{background:var(--redSoft);color:var(--red)}.cb.miss{background:var(--surface);color:var(--ink);border-color:var(--line)}.cb.foul{background:var(--goldSoft);color:var(--ink)}
+.cb.gut{background:var(--bg);color:var(--ink)}.cb.miss{background:var(--surface);color:var(--ink);border-color:var(--line)}.cb.foul{background:var(--bg);color:var(--ink)}
 .pad button:disabled{opacity:.25;cursor:not-allowed}
 .linkbtn{background:none;border:0;color:var(--teal);font-weight:600;cursor:pointer;padding:6px 0;text-decoration:underline}
 .linkbtn.danger{color:var(--warn)}
@@ -167,9 +167,9 @@ h2{font-size:1.35rem;margin:26px 0 12px}
 .autosw input{width:18px;height:18px;accent-color:var(--teal)}
 .tally td small{display:block;font-size:.7rem;color:var(--muted);line-height:1}
 .tally th.on,.tally td.on{background:var(--tealSoft)}
-.tally .teamrow td{border-top:2px solid var(--ink);font-weight:800}
+.tally .teamrow td{border-top:1px solid var(--line2);font-weight:800}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stats div{border:2px solid var(--ink);border-radius:14px;padding:12px;background:var(--surface)}
+.stats div{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--surface)}
 .stats b{display:block;font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:1.4rem;line-height:1.1}
 .stats span{font-size:.82rem;color:var(--muted)}
 details.quick{margin-top:22px}
@@ -186,7 +186,7 @@ details summary{cursor:pointer;font-weight:600;color:var(--teal)}
 .jarnow span{display:block;font-size:.85rem;color:var(--muted)}
 .jarnow b{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:1.6rem;line-height:1;color:var(--green)}
 .jarnow b.neg{color:var(--fine)}
-.bcard{border:2px solid var(--line);border-radius:18px;background:var(--surface);padding:14px;margin-bottom:12px;scroll-margin-top:12px}
+.bcard{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:14px;margin-bottom:12px;scroll-margin-top:12px}
 .bcard.open{border-color:var(--teal)}
 .bhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:10px}
 .bhead h3{margin:0;font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:.01em}
@@ -327,11 +327,11 @@ td.jar small{display:block;font-size:.7rem;color:var(--muted);font-weight:600}
 details.coach{margin-top:6px}
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .badge{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;padding:12px 6px;border-radius:16px;border:2px dashed var(--line);color:var(--muted)}
-.badge .bicon{font-size:1.8rem;filter:grayscale(1);opacity:.6}
+.badge .bicon{font-size:1.8rem;opacity:.45;color:var(--muted);display:inline-flex}
 .badge b{font-size:.85rem}
 .badge small{font-size:.7rem;line-height:1.2}
 .badge.got{border:2px solid var(--gold);background:var(--goldSoft);color:var(--ink)}
-.badge.got .bicon{filter:none;opacity:1}
+.badge.got .bicon{opacity:1;color:var(--red)}
 .pbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
 .pb{display:flex;flex-direction:column;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:var(--surface)}
 .pb span{font-size:.8rem;color:var(--muted)}
@@ -399,7 +399,7 @@ details.shot summary{font-size:.92rem}
 .tipbox b{color:var(--gold);margin-right:4px}
 .readhd{margin:10px 0 6px;font-size:.85rem;font-weight:600;color:var(--muted)}
 .stepper{display:flex;align-items:center;gap:10px}
-.stepper button{width:48px;height:48px;border-radius:12px;border:2px solid var(--ink);background:var(--surface);color:var(--ink);font:800 1.4rem Inter,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--ink);font:800 1.4rem Inter,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 .stepper span{display:flex;flex-direction:column;align-items:center;min-width:110px}
 .stepper span b{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:1.6rem;line-height:1.1}
 .stepper span small{font-size:.75rem;color:var(--muted)}
@@ -469,6 +469,29 @@ details *,details *::before,details *::after{box-sizing:border-box}
 .hpin.bad{background:var(--redSoft);border-color:var(--red)}
 .hpin.na{border:2px dashed var(--line)}
 @media (max-width:380px){.pin{width:46px;height:46px}.hpin{width:56px;height:56px}.drow{gap:8px}}
+
+.hright{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.iconbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+nav.bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:calc(100% - 24px);max-width:656px;z-index:40;display:grid;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.08)}
+nav.bnav button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;justify-content:center;border:0;background:transparent;color:var(--muted);font:600 .72rem Inter,sans-serif;border-radius:14px;cursor:pointer;padding:4px 0}
+nav.bnav button[aria-current="page"]{color:var(--teal);font-weight:800;background:var(--tealSoft)}
+nav.bnav span{position:relative}
+nav.bnav .ldot{position:absolute;top:-1px;right:-9px;width:7px;height:7px;border-radius:50%;background:var(--red)}
+.subtabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px;margin:16px 0 18px}
+.subtabs button{min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--muted);font:600 .95rem Inter,sans-serif;cursor:pointer}
+.subtabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);font-weight:800}
+.bnav+*{margin-top:16px}
+
+.awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0}
+.award{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.award span{font-size:.78rem;font-weight:700;color:var(--teal)}
+.award b{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:1.35rem;line-height:1.1}
+.award small{color:var(--muted)}
+.awardnames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.medal.improved{background:var(--greenSoft);border:2px solid var(--green)}
+.medal.improved .kind{color:var(--green)}
+.si{width:1.1em;height:1.1em;vertical-align:-.15em}
+.ti{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:.85em;letter-spacing:.02em}
 </style>
 </head>
 <body>
@@ -508,6 +531,11 @@ let lg=0,sel=null,padFor=null,ov={},ver=0,flushing=false,flushT=null,pendingJar=
 let auto=false,showScores=false,deck=false,deckUp=new Set(),openNotes={},statsFor=null;
 try{auto=localStorage.getItem('ch-auto')==='1';showScores=localStorage.getItem('ch-scores')==='1';deck=localStorage.getItem('ch-deck')==='1'}catch(e){}
 const root=document.getElementById('root');
+const ICON={home:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>`,live:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>`,stats:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M7 16V9M12 16V4M17 16v-5"/></svg>`,jar:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8M9 3v3L6.5 9.5V19a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2V9.5L15 6V3"/><path d="M9.5 14h5"/></svg>`,team:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>`,sun:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>`,moon:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>`,auto:`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>`};
+let themePref=(()=>{try{return localStorage.getItem('pc-theme')||'auto'}catch(e){return 'auto'}})();
+function applyTheme(){const r=document.documentElement;if(themePref==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',themePref)}
+applyTheme();
+
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Tonight's lineup (roster order). Outside a live night this is the whole roster.
@@ -1281,19 +1309,19 @@ function pokerPanel(){
 
 // ---- Kids mode: badges, personal bests, big scoring screen ----
 const BADGES=[
-  {k:'strike',icon:'🎳',name:'First Strike',desc:'Bowl a strike'},
-  {k:'spare',icon:'✨',name:'First Spare',desc:'Pick up a spare'},
-  {k:'double',icon:'⚡',name:'Double',desc:'Two strikes in a row'},
-  {k:'turkey',icon:'🦃',name:'Turkey',desc:'Three strikes in a row'},
-  {k:'hambone',icon:'🍖',name:'Hambone',desc:'Four strikes in a row'},
-  {k:'spares5',icon:'🔁',name:'Spare Machine',desc:'5 spares in one game'},
-  {k:'clean',icon:'🧼',name:'Clean Game',desc:'A strike or spare in every frame'},
-  {k:'nogutter',icon:'🛡️',name:'No Gutters',desc:'A whole game with no gutter balls'},
-  {k:'split',icon:'🪓',name:'Split Buster',desc:'Pick up a split'},
-  {k:'g100',icon:'💯',name:'100 Club',desc:'Bowl a 100 game'},
-  {k:'g150',icon:'🚀',name:'150 Club',desc:'Bowl a 150 game'},
-  {k:'g200',icon:'👑',name:'200 Club',desc:'Bowl a 200 game'},
-  {k:'onfire',icon:'🔥',name:'On Fire',desc:'Beat your average by 25 pins'}];
+  {k:'strike',icon:'<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',name:'First Strike',desc:'Bowl a strike'},
+  {k:'spare',icon:'<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5"/></svg>',name:'First Spare',desc:'Pick up a spare'},
+  {k:'double',icon:'<span class="ti">2X</span>',name:'Double',desc:'Two strikes in a row'},
+  {k:'turkey',icon:'<span class="ti">3X</span>',name:'Turkey',desc:'Three strikes in a row'},
+  {k:'hambone',icon:'<span class="ti">4X</span>',name:'Hambone',desc:'Four strikes in a row'},
+  {k:'spares5',icon:'<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg>',name:'Spare Machine',desc:'5 spares in one game'},
+  {k:'clean',icon:'<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',name:'Clean Game',desc:'A strike or spare in every frame'},
+  {k:'nogutter',icon:'<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',name:'No Gutters',desc:'A whole game with no gutter balls'},
+  {k:'split',icon:'<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="12" r="3"/></svg>',name:'Split Buster',desc:'Pick up a split'},
+  {k:'g100',icon:'<span class="ti">100</span>',name:'100 Club',desc:'Bowl a 100 game'},
+  {k:'g150',icon:'<span class="ti">150</span>',name:'150 Club',desc:'Bowl a 150 game'},
+  {k:'g200',icon:'<span class="ti">200</span>',name:'200 Club',desc:'Bowl a 200 game'},
+  {k:'onfire',icon:'<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',name:'On Fire',desc:'Beat your average by 25 pins'}];
 const BADGE=Object.fromEntries(BADGES.map(b=>[b.k,b]));
 // Facts about one game from its rolls (M = how each 0 happened, L = pin-deck leaves).
 function gameFacts(r,M,L){
@@ -1349,7 +1377,7 @@ function kidsProfileHtml(id){
   const p=kidProfile(id),got=BADGES.filter(b=>p.badges[b.k]).length;
   const pbRow=(label,x,unit)=>`<div class="pb"><span>${label}</span><b>${x?x.v+(unit||''):'–'}</b><small>${x?esc(fmtDate(x.date).replace(/, \d{4}$/,'')):''}</small></div>`;
   return `<h2>${esc(nameOf(id))}’s badges <small class="muted">${got} of ${BADGES.length}</small></h2>
-  <div class="badges">${BADGES.map(b=>{const e=p.badges[b.k];return `<div class="badge${e?' got':''}" title="${esc(b.desc)}"><span class="bicon" aria-hidden="true">${e?b.icon:'🔒'}</span><b>${esc(b.name)}</b><small>${e?(e.count>1?`×${e.count}`:esc(fmtDate(e.first).replace(/, \d{4}$/,''))):esc(b.desc)}</small></div>`}).join('')}</div>
+  <div class="badges">${BADGES.map(b=>{const e=p.badges[b.k];return `<div class="badge${e?' got':''}" title="${esc(b.desc)}"><span class="bicon" aria-hidden="true">${e?b.icon:'<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'}</span><b>${esc(b.name)}</b><small>${e?(e.count>1?`×${e.count}`:esc(fmtDate(e.first).replace(/, \d{4}$/,''))):esc(b.desc)}</small></div>`}).join('')}</div>
   <h2>Personal bests</h2><div class="pbs">${pbRow('High game',p.pb.game)}${pbRow('High series',p.pb.series)}${pbRow('Most strikes in a game',p.pb.strikes)}${pbRow('Most spares in a game',p.pb.spares)}${pbRow('Strikes in a row',p.pb.streak)}</div>`;
 }
 // Celebrate a first-time badge or a new personal best: one big moment, then it gets out of the way.
@@ -1367,14 +1395,14 @@ function kidCheer(id,before,r){
   const after=kidSnap(id),lines=[];
   BADGES.forEach(b=>{if(after.b[b.k]&&!before.b[b.k])lines.push({icon:b.icon,title:`${nameOf(id)} earned ${b.name}!`,sub:b.desc})});
   const sc=scoreGame(r);
-  if(sc.complete&&before.pb!==null&&after.pb!==null&&after.pb>before.pb)lines.push({icon:'🏆',title:`New personal best: ${after.pb}!`,sub:`${nameOf(id)} beat their old high game of ${before.pb}`});
+  if(sc.complete&&before.pb!==null&&after.pb!==null&&after.pb>before.pb)lines.push({icon:'<svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>',title:`New personal best: ${after.pb}!`,sub:`${nameOf(id)} beat their old high game of ${before.pb}`});
   if(lines.length)celebrate(lines.slice(0,3));
 }
 function tonightBadges(id){const s=new Set();kidGames(id).filter(g=>g.live).forEach(g=>earnedIn(g).forEach(k=>s.add(k)));return BADGES.filter(b=>s.has(b.k))}
 function kidsStage(){
   const t=curTurn(lg);
   if(!t){const any=LU().some(b=>getRolls(b.id,lg).length);if(!any)return '';
-    return `<div class="kstage done"><div class="kturn">Game ${lg+1} is done! <span aria-hidden="true">🎉</span></div>${lg<S.games-1?`<button class="btn kgo" data-g="${lg+1}">Start game ${lg+2}</button>`:'<p class="muted">Great bowling, everyone. A coach can tap Finish night below.</p>'}</div>`}
+    return `<div class="kstage done"><div class="kturn">Game ${lg+1} is done! <span aria-hidden="true"><svg class="si" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></span></div>${lg<S.games-1?`<button class="btn kgo" data-g="${lg+1}">Start game ${lg+2}</button>`:'<p class="muted">Great bowling, everyone. A coach can tap Finish night below.</p>'}</div>`}
   const id=padFor||t.id;sel=id;
   const r=getRolls(id,lg),nb=nextBall(r),sc=scoreGame(r);
   let pad='';
@@ -1433,8 +1461,14 @@ function viewPinScreen(){
 function render(){
   if(dragging){renderLater=true;return}
   if(needView){root.innerHTML=viewPinScreen();const go=()=>{const v=$('vpinIn').value.trim();if(!v)return;setViewPin(v);load()};$('vpinGo').onclick=go;$('vpinIn').onkeydown=e=>{if(e.key==='Enter')go()};$('vpinIn').focus();return}
-  let h=`<header class="top"><div class="brand">${LOGO}<div><h1 aria-label="PinCulture">P${PIN_I}NCULTURE</h1><button class="teamname" id="renameTeam" aria-label="Rename team">${esc(S.team)}</button></div></div><div class="mode">${loaded?(S.live?'<span class="dot"></span>Live night':'Shared with your team'):loadError?'Can’t reach the server':'Loading…'}</div></header>`;
-  h+='<nav class="tabs" role="tablist">'+[['tonight','Bowl night'],['standings','Standings'],['stats','Stats'],['jar','Jar'],['history','History'],['team','Team']].map(t=>`<button role="tab" data-view="${t[0]}" aria-selected="${view===t[0]}">${t[1]}</button>`).join('')+'</nav>';
+  const tl={auto:'Theme: automatic',light:'Theme: light',dark:'Theme: dark'}[themePref];
+  let h=`<header class="top"><div class="brand">${LOGO}<div><h1 aria-label="PinCulture">P${PIN_I}NCULTURE</h1><button class="teamname" id="renameTeam" aria-label="Rename team">${esc(S.team)}</button></div></div><div class="hright"><button class="iconbtn" id="themeBtn" aria-label="${tl}. Tap to change" title="${tl}">${ICON[themePref==='auto'?'auto':themePref==='light'?'sun':'moon']}</button><div class="mode">${loaded?(S.live?'<span class="dot"></span>Live':'Synced'):loadError?'Offline':'Loading…'}</div></div></header>`;
+  const navJar=!S.kidsMode||S.kidsJar;
+  const NAV=[['standings','Home','home'],['tonight','Live','live'],['stats','Stats','stats']].concat(navJar?[['jar','Jar','jar']]:[]).concat([['team','Team','team']]);
+  const act_=v=>v==='history'?'standings':v;
+  h+='<nav class="bnav" aria-label="Main" style="grid-template-columns:repeat('+NAV.length+',minmax(0,1fr))">'+NAV.map(t=>`<button data-view="${t[0]}"${act_(view)===t[0]?' aria-current="page"':''}>${ICON[t[2]]}<span>${t[1]}${t[0]==='tonight'&&S.live?'<i class="ldot" aria-label="night in progress"></i>':''}</span></button>`).join('')+'</nav>';
+  if(view==='standings'||view==='history')h+=`<div class="subtabs" role="tablist" aria-label="Home"><button role="tab" data-view="standings" aria-selected="${view==='standings'}">Season</button><button role="tab" data-view="history" aria-selected="${view==='history'}">History</button></div>`;
+  if(view==='jar'&&!navJar)view='standings';
   if(!loaded)h+=loadError?'<div class="empty"><p><b>Couldn’t load your team’s data.</b></p><p>Check your connection, or make sure the database is connected in Vercel.</p><button class="btn" id="retry">Try again</button></div>':'<div class="empty">Loading scores…</div>';
   else h+=view==='tonight'?vTonight():view==='standings'?vStandings():view==='stats'?vStats():view==='jar'?vJar():view==='history'?vHistory():vTeam();
   root.innerHTML=h;wire();
@@ -1446,6 +1480,7 @@ function spotlight(){
   j.forEach(x=>{if(!x)return;x.heroes.forEach(id=>h[id]=(h[id]||0)+1);x.chumps.forEach(id=>c[id]=(c[id]||0)+1)});
   const top=o=>{const ks=Object.keys(o);if(!ks.length)return null;const m=Math.max(...ks.map(k=>o[k]));return {ids:ks.filter(k=>o[k]===m),n:m}};
   const card=(cls,label,t)=>`<div class="medal ${cls}"><div class="kind">${label}</div><div class="who">${t?t.ids.map(i=>esc(nameOf(i))).join(' & '):'—'}</div><div class="sc">${t?t.n+' of '+j.filter(Boolean).length+' games':'No result'}</div>${pinSvg}</div>`;
+  if(S.kidsMode){const mi=mostImproved(last);return `<p class="muted" style="margin:0 0 8px">Last time out: ${esc(fmtDate(last.date))}</p><div class="spot">${card('hero','Star of the game',top(h))}<div class="medal improved"><div class="kind">Most Improved</div><div class="who">${mi?mi.ids.map(i=>esc(nameOf(i))).join(' & '):'—'}</div><div class="sc">${mi?'+'+mi.gain+' over their average':'Nobody beat their average'}</div>${pinSvg}</div></div>`}
   return `<p class="muted" style="margin:0 0 8px">Last night out: ${esc(fmtDate(last.date))}</p><div class="spot">${card('hero','Hero',top(h))}${card('chump','Chump',top(c))}</div>`;
 }
 function vTonight(){
@@ -1528,8 +1563,8 @@ function card(b){
   let h=`<section class="bcard${padFor===b.id?' open':''}" id="card-${b.id}"><div class="bhead"><h3>${esc(b.name)} ${handBadge(b.id)}${(()=>{const a=avgOf(b.id).avg;const lc=lastChange(b.id);return a===null?'':`<small class="avgline">Avg ${a}${lc?' '+arrow(lc.dAvg,true):''}, HDCP ${hdcpOf(a)}${lc?' '+arrow(lc.dHdcp):''}</small>`})()}</h3><span class="bjar ${J.net>0?'pos':J.net<0?'neg':''}">${J.paid||J.won?smoney(J.net):'$0.00'}</span></div>`;
   const al=alertsOf(bowlerRacks(b.id))[0];
   if(al)h+=`<p class="heads"><b>Heads up</b> ${esc(al.text)}</p>`;
-  h+=`<div class="jrow"><span class="jt">Fines</span><div class="jbs">${activeF.map(chip).join('')||'<span class="muted">All fines are off</span>'}</div></div>`;
-  h+=`<div class="jrow"><span class="jt">Bounties</span><div class="jbs">${activeB.map(chip).join('')||'<span class="muted">All bounties are off</span>'}</div></div>`;
+  if(!S.kidsMode||S.kidsJar)h+=`<div class="jrow"><span class="jt">Fines</span><div class="jbs">${activeF.map(chip).join('')||'<span class="muted">All fines are off</span>'}</div></div>`;
+  if(!S.kidsMode||S.kidsJar)h+=`<div class="jrow"><span class="jt">Bounties</span><div class="jbs">${activeB.map(chip).join('')||'<span class="muted">All bounties are off</span>'}</div></div>`;
   if(!showScores){}
   else if(padFor===b.id){h+=`<div class="scorewrap">${scores}`;
     const r=getRolls(b.id,lg),L=getLeaves(b.id,lg),sc=scoreGame(r),nb=nextBall(r);
@@ -1656,7 +1691,7 @@ function vLive(){
   h+='<div class="gtabs" role="tablist" aria-label="Current game">'+Array.from({length:S.games},(_,g)=>`<button role="tab" data-g="${g}" aria-selected="${g===lg}">Game ${g+1}${showScores?`<small>Team ${teamGame(g)}</small>`:''}</button>`).join('')+'</div>';
   if(S.kidsMode){
     h+=lineupBlock()+kidsStage()+kidsBoard();
-    h+=`<details class="lanesbox coach" id="coachBox" ${openNotes.coach?'open':''}><summary>Coach tools<span class="nsum">Each bowler’s card, lanes, notes${S.jar&&Object.values(S.jar).some(v=>v>0)?', the jar':''}</span></summary>${lanesBlock()}${LU().map(card).join('')}${liveLog()}${board()}</details>`;
+    h+=`<details class="lanesbox coach" id="coachBox" ${openNotes.coach?'open':''}><summary>Coach tools<span class="nsum">Each bowler’s card, lanes, notes${S.kidsJar?', the jar':''}</span></summary>${lanesBlock()}${LU().map(card).join('')}${S.kidsJar?liveLog():''}${board()}</details>`;
     h+=`<div class="row" style="margin-top:18px;justify-content:space-between"><button class="btn" id="finishLive">Finish night</button><button class="linkbtn danger" id="cancelLive">Discard this night</button></div>`;
     return h;
   }
@@ -1674,15 +1709,40 @@ function vLive(){
   h+=`<div class="row" style="margin-top:18px;justify-content:space-between"><button class="btn" id="finishLive">Finish night</button><button class="linkbtn danger" id="cancelLive">Discard this night</button></div>`;
   return h;
 }
+// Juniors: biggest jump over their own average on one night (needs an average from before that night).
+function mostImproved(n){
+  let best=null;Object.keys(n.scores||{}).forEach(id=>{const v=(n.scores[id]||[]).filter(x=>typeof x==='number');if(!v.length)return;
+    const prior=avgOf(id,n).avg;if(prior===null)return;const gain=Math.floor(v.reduce((a,b)=>a+b,0)/v.length)-prior;
+    if(gain<=0)return;if(!best||gain>best.gain)best={ids:[id],gain};else if(gain===best.gain)best.ids.push(id)});
+  return best;
+}
+const AWARD_DEF={heroes:'Most Heroes',chumps:'Most Chumps',g200:'Most 200 games',jar:'Biggest jar earner'};
+const awardName=k=>((S.awardNames||{})[k]||'').trim()||AWARD_DEF[k];
+function awardsHtml(rows){
+  const big=+(S.bigGame||200),g200={};S.nights.forEach(n=>Object.keys(n.scores).forEach(id=>(n.scores[id]||[]).forEach(v=>{if(typeof v==='number'&&v>=big)g200[id]=(g200[id]||0)+1})));
+  const lead=(list,f)=>{const m=Math.max(...list.map(f));if(!(m>0))return null;return {names:list.filter(x=>f(x)===m).map(x=>x.name),m}};
+  const A=[];
+  if(S.kidsMode){
+    const a=lead(rows,r=>r.h);A.push(['Most Stars',a&&a.names.join(' & '),a&&a.m]);
+    const hi=lead(rows,r=>r.high);A.push(['High game',hi&&hi.names.join(' & '),hi&&hi.m]);
+  }else{
+    const a=lead(rows,r=>r.h),c=lead(rows,r=>r.c),g=lead(rows.map(r=>({name:r.name,v:g200[r.id]||0})),x=>x.v);
+    A.push([awardName('heroes'),a&&a.names.join(' & '),a&&a.m],[awardName('chumps'),c&&c.names.join(' & '),c&&c.m],[awardName('g200'),g&&g.names.join(' & '),g&&g.m]);
+    const ev=allEvents(false);if(ev.length){const j=lead(S.bowlers.map(b=>({name:b.name,v:bowlerJar(ev,b.id).net})),x=>x.v);A.push([awardName('jar'),j&&j.names.join(' & '),j&&smoney(j.m)])}
+  }
+  return `<h2>Season awards</h2><div class="awards">${A.map(([t,w,v])=>`<div class="award"><span>${esc(t)}</span><b>${w?esc(w):'—'}</b>${v!==null&&v!==undefined&&w?`<small>${v}</small>`:''}</div>`).join('')}</div>${S.kidsMode?'':'<p class="hint">Counted from saved nights. Rename awards on the Team tab.</p>'}`;
+}
 function vStandings(){
   if(!S.nights.length)return '<div class="empty"><p><b>No nights logged yet.</b></p><p>Standings show up after your first night out.</p><button class="btn" data-go="tonight">Bowl a night</button></div>';
   const rows=standings();
   const tg=[];S.nights.forEach(n=>{for(let g=0;g<S.games;g++){let s=0,c=0;Object.values(n.scores).forEach(a=>{if(typeof a[g]==='number'){s+=a[g];c++}});if(c)tg.push(s)}});
   const pins=tg.reduce((a,b)=>a+b,0);
   let h=`<h2 style="margin-top:4px">Team season</h2><div class="stats"><div><b>${pins.toLocaleString()}</b><span>Total pins</span></div><div><b>${tg.length?Math.round(pins/tg.length):'–'}</b><span>Avg team game</span></div><div><b>${tg.length?Math.max(...tg):'–'}</b><span>Best team game</span></div></div>`;
-  h+=`<h2>Chump & Hero standings</h2><div class="tablewrap"><table><thead><tr><th>Bowler</th><th>Hero</th><th>Chump</th><th>Net</th><th>Avg</th><th>HDCP</th><th>High</th></tr></thead><tbody>`;
-  rows.forEach(r=>{const net=r.h-r.c;h+=`<tr><td class="name">${esc(r.name)}</td><td><span class="pill h">${r.h}</span></td><td><span class="pill c">${r.c}</span></td><td class="net ${net>0?'pos':net<0?'neg':''}">${net>0?'+':''}${net}</td><td>${(()=>{const a=avgOf(r.id).avg,lc=lastChange(r.id);return a===null?'—':a+(lc?` <small>${arrow(lc.dAvg,true)}</small>`:'')})()}</td><td>${(()=>{const x=hdNow(r.id),lc=lastChange(r.id);return x===null?'—':x+(lc?` <small>${arrow(lc.dHdcp)}</small>`:'')})()}</td><td>${r.high||'—'}</td></tr>`});
-  return h+`</tbody></table></div><p class="hint">Hero is the top score of each game, Chump is the bottom. Net is Hero wins minus Chump losses.${H().useForCH?' Chump &amp; Hero use handicap scores.':''} Avg and HDCP include your league sheet numbers. ${S.nights.length} night${S.nights.length===1?'':'s'} logged.</p>`;
+  h=spotlight()+h;
+  const K=S.kidsMode;
+  h+=`<h2>${K?'Season standings':'Chump & Hero standings'}</h2><div class="tablewrap"><table><thead><tr><th>Bowler</th><th>${K?'Stars':'Hero'}</th>${K?'':'<th>Chump</th><th>Net</th>'}<th>Avg</th><th>HDCP</th><th>High</th></tr></thead><tbody>`;
+  rows.forEach(r=>{const net=r.h-r.c;h+=`<tr><td class="name">${esc(r.name)}</td><td><span class="pill h">${r.h}</span></td>${K?'':`<td><span class="pill c">${r.c}</span></td><td class="net ${net>0?'pos':net<0?'neg':''}">${net>0?'+':''}${net}</td>`}<td>${(()=>{const a=avgOf(r.id).avg,lc=lastChange(r.id);return a===null?'—':a+(lc?` <small>${arrow(lc.dAvg,true)}</small>`:'')})()}</td><td>${(()=>{const x=hdNow(r.id),lc=lastChange(r.id);return x===null?'—':x+(lc?` <small>${arrow(lc.dHdcp)}</small>`:'')})()}</td><td>${r.high||'—'}</td></tr>`});
+  return h+`</tbody></table></div><p class="hint">${K?'A Star is the top score of each game.':'Hero is the top score of each game, Chump is the bottom.'} ${K?'':'Net is Hero wins minus Chump losses.'}${H().useForCH&&!K?' Chump &amp; Hero use handicap scores.':''} Avg and HDCP include your league sheet numbers. ${S.nights.length} night${S.nights.length===1?'':'s'} logged.</p>`+awardsHtml(rows);
 }
 function vJar(){
   const J=S.jar||{},bal=jarBalance(),ev=allEvents(true);
@@ -1764,12 +1824,12 @@ function lastWeekCard(){
 function vHistory(){
   if(!S.nights.length)return '<div class="empty"><p><b>Nothing here yet.</b></p><p>Every night you save lands here, newest first.</p></div>';
   const sorted=S.nights.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
-  return '<h2 style="margin-top:4px">Week by week</h2><p class="hint" style="margin-top:0">Gold is the Hero of each game, red is the Chump. “±Avg” is pins over or under what your average predicted for that many games. HDCP is the handicap series.</p>'+sorted.map((n,idx)=>{
+  return '<h2 style="margin-top:4px">Week by week</h2><p class="hint" style="margin-top:0">'+(S.kidsMode?'The Star is the top score of each game.':'Hero is the top score of each game, Chump is the bottom.')+' “±Avg” is pins over or under what your average predicted for that many games. HDCP is the handicap series.</p>'+sorted.map((n,idx)=>{
     let gs='';
     judge(n).forEach((x,i)=>{
       if(!x){gs+=`<div class="game"><b>G${i+1}</b><span class="muted">Not enough scores</span></div>`;return}
       if(x.tie){gs+=`<div class="game"><b>G${i+1}</b><span class="muted">Everyone tied at ${x.max}</span></div>`;return}
-      gs+=`<div class="game"><b>G${i+1}</b><span><span class="tag h">Hero</span> ${x.heroes.map(id=>esc(nameOf(id))).join(' & ')} (${x.max})</span><span><span class="tag c">Chump</span> ${x.chumps.map(id=>esc(nameOf(id))).join(' & ')} (${x.min})</span></div>`;
+      gs+=`<div class="game"><b>G${i+1}</b><span><span class="tag h">${S.kidsMode?'Star':'Hero'}</span> ${x.heroes.map(id=>esc(nameOf(id))).join(' & ')} (${x.max})</span>${S.kidsMode?'':`<span><span class="tag c">Chump</span> ${x.chumps.map(id=>esc(nameOf(id))).join(' & ')} (${x.min})</span>`}</div>`;
     });
     let sheets='';
     if(n.rolls){for(let g=0;g<S.games;g++){const ids=Object.keys(n.rolls).filter(id=>n.rolls[id][g]);if(!ids.length)continue;sheets+=`<div class="hsg"><b>Game ${g+1}</b>`+ids.map(id=>`<div class="hsrow"><span>${esc(nameOf(id))}</span>${sheet(scoreGame(n.rolls[id][g]),null,true,n.rolls[id][g],n.leaves&&n.leaves[id]&&n.leaves[id][g],n.marks&&n.marks[id]&&n.marks[id][g])}</div>`).join('')+'</div>'}}
@@ -1805,7 +1865,7 @@ function pinSection(){
 function vTeam(){
   const list=S.bowlers.length?S.bowlers.map(b=>`<div class="bowler"><span>${esc(b.name)}</span><span class="row" style="gap:10px;flex-wrap:nowrap"><span class="seg handseg" role="group" aria-label="${esc(b.name)} bowls"><button data-hand="R" data-b="${b.id}" aria-pressed="${b.hand==='R'}">Righty</button><button data-hand="L" data-b="${b.id}" aria-pressed="${b.hand==='L'}">Lefty</button></span><button class="btn danger" data-rm="${b.id}">Remove</button></span></div>`).join(''):'<p class="muted">No bowlers yet.</p>';
   return `<h2 style="margin-top:4px">Roster</h2><p class="hint" style="margin-top:0">Everyone on the team, subs included. You pick who’s bowling each night on the Bowl night tab.</p>${list}<div class="row" style="margin-top:14px"><input type="text" id="newName" placeholder="Bowler name" maxlength="30" style="flex:1;min-width:160px"><button class="btn" id="addB">Add bowler</button></div>`+
-    `${S.pokerOn?pinSection():''}${hdcpSection()}<h2>League settings</h2><label class="autosw" style="margin:0 0 12px"><input type="checkbox" id="kidsSw" ${S.kidsMode?'checked':''}> Kids mode: big scoring screen, badges and personal bests</label><label class="field" style="max-width:220px">Games per night<input type="number" id="setGames" min="1" max="5" value="${S.games}"></label><p class="hint">Saves as soon as you change it. Jar fines and bounties are set on the Jar tab.</p>`+
+    `${S.pokerOn?pinSection():''}${hdcpSection()}<h2>League settings</h2><label class="autosw" style="margin:0 0 12px"><input type="checkbox" id="kidsSw" ${S.kidsMode?'checked':''}> Kids mode: big scoring screen, badges and personal bests</label>${S.kidsMode?`<label class="autosw" style="margin:0 0 12px"><input type="checkbox" id="kidsJarSw" ${S.kidsJar?'checked':''}> Show the team jar to juniors (off by default)</label>`:`<h2>Season award names</h2><div class="awardnames">${Object.keys(AWARD_DEF).map(k=>`<label class="field">${esc(AWARD_DEF[k])}<input type="text" maxlength="30" data-award="${k}" value="${esc((S.awardNames||{})[k]||'')}" placeholder="${esc(AWARD_DEF[k])}"></label>`).join('')}</div><button class="btn ghost" id="saveAwards" style="margin:4px 0 14px">Save award names</button>`}<label class="field" style="max-width:220px">Games per night<input type="number" id="setGames" min="1" max="5" value="${S.games}"></label><p class="hint">Saves as soon as you change it. Jar fines and bounties are set on the Jar tab.</p>`+
     (S.pinRequired?`<h2>Team PIN</h2><p class="hint" style="margin-top:0">Your team requires a PIN to make changes. This phone asks for it the first time you save. Use this if the PIN changed.</p><button class="btn ghost" id="changePin">Change PIN on this phone</button>`:'');
 }
 function readDraft(){
@@ -1815,6 +1875,7 @@ function readDraft(){
 }
 function wire(){
   const all=(q,f)=>root.querySelectorAll(q).forEach(f);
+  if($('themeBtn'))$('themeBtn').onclick=()=>{themePref={auto:'light',light:'dark',dark:'auto'}[themePref];try{localStorage.setItem('pc-theme',themePref)}catch(e){}applyTheme();render();toast({auto:'Theme follows your phone',light:'Light theme',dark:'Dark theme'}[themePref])};
   all('[data-view]',b=>b.onclick=()=>{if(root.querySelector('.grid'))draft=readDraft();view=b.dataset.view;editJar=false;try{history.replaceState(null,'','#'+view)}catch(e){}render()});
   all('[data-go]',b=>b.onclick=()=>{view=b.dataset.go;render()});
   if($('retry'))$('retry').onclick=load;
@@ -1829,6 +1890,8 @@ function wire(){
   all('[data-picklast]',b=>b.onclick=()=>{const last=S.nights.slice().sort((a,c)=>c.date.localeCompare(a.date)||c.created-a.created).find(n=>Array.isArray(n.lineup));if(last){pick=new Set(last.lineup.filter(id=>S.bowlers.some(x=>x.id===id)));render()}});
   if($('lineupBox'))$('lineupBox').ontoggle=()=>{openNotes.lineup=$('lineupBox').open};
   wireDrag();
+  if($('kidsJarSw'))$('kidsJarSw').onchange=()=>act({action:'settings',kidsJar:$('kidsJarSw').checked},$('kidsJarSw').checked?'Juniors can see the jar':'Jar hidden from juniors');
+  if($('saveAwards'))$('saveAwards').onclick=()=>{const o={};all('[data-award]',i=>o[i.dataset.award]=i.value.trim());act({action:'settings',awardNames:o},'Award names saved')};
   if($('kidsSw'))$('kidsSw').onchange=()=>act({action:'settings',kidsMode:$('kidsSw').checked},$('kidsSw').checked?'Kids mode is on':'Kids mode is off');
   if($('coachBox'))$('coachBox').ontoggle=()=>{openNotes.coach=$('coachBox').open};
   all('[data-kundo]',x=>x.onclick=()=>{const id=x.dataset.kundo,r=getRolls(id,lg);if(r.length){setRolls(id,lg,r.slice(0,-1));render()}});

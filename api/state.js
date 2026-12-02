@@ -55,7 +55,9 @@ function normalize(raw) {
   s.bigSplitPot = Boolean(raw.bigSplitPot);
   s.customJar = cleanCustom(raw.customJar);
   s.pokerOn = false;
-  s.kidsMode = raw.kidsMode !== undefined ? Boolean(raw.kidsMode) : process.env.KIDS_MODE === "1"; // Bowling poker is taken off for now: nothing is dealt, shown or charged.
+  s.kidsMode = raw.kidsMode !== undefined ? Boolean(raw.kidsMode) : process.env.KIDS_MODE === "1";
+  s.kidsJar = Boolean(raw.kidsJar); // juniors: the team jar stays hidden unless a coach turns it on
+  s.awardNames = cleanAwards(raw.awardNames);
   s.hdcp = cleanHdcp(raw.hdcp);
   // League-sheet checkpoints, so week-by-week history survives pasting a newer sheet.
   s.hdcpHistory = Array.isArray(raw.hdcpHistory) ? raw.hdcpHistory.filter((x) => x && /^\d{4}-\d{2}-\d{2}$/.test(x.asOf) && x.b).slice(-40) : [];
@@ -458,6 +460,11 @@ async function showdown(g, meta, settingsNow) {
 }
 const pokerKeys = () => [K.poker, K.pokerManual, ...[0, 1, 2, 3, 4].map((g) => K.deck + g)];
 
+function cleanAwards(o) {
+  const out = {};
+  if (o && typeof o === "object") for (const k of ["heroes", "chumps", "g200", "jar"]) if (typeof o[k] === "string" && o[k].trim()) out[k] = o[k].trim().slice(0, 30);
+  return out;
+}
 const bad = (res, msg) => res.status(400).json({ error: msg });
 
 // One change at a time. Many saves read a record, change it and write it back; without this,
@@ -592,6 +599,8 @@ export default async function handler(req, res) {
       if (body.hdcp && typeof body.hdcp === "object") cur.hdcp = cleanHdcp({ ...cur.hdcp, ...body.hdcp });
       if (Array.isArray(body.customJar)) cur.customJar = cleanCustom(body.customJar);
       if (body.kidsMode !== undefined) cur.kidsMode = Boolean(body.kidsMode);
+      if (body.kidsJar !== undefined) cur.kidsJar = Boolean(body.kidsJar);
+      if (body.awardNames !== undefined) cur.awardNames = cleanAwards(body.awardNames);
       if (body.bigSplitPot !== undefined) cur.bigSplitPot = Boolean(body.bigSplitPot);
       if (body.jar && typeof body.jar === "object") {
         for (const k of Object.keys(DEFAULT_JAR)) {
