@@ -58,6 +58,7 @@ function normalize(raw) {
   s.kidsMode = raw.kidsMode !== undefined ? Boolean(raw.kidsMode) : process.env.KIDS_MODE === "1";
   s.kidsJar = Boolean(raw.kidsJar); // juniors: the team jar stays hidden unless a coach turns it on
   s.awardNames = cleanAwards(raw.awardNames);
+  s.strictTurns = Boolean(raw.strictTurns); // off: anyone can enter their balls without waiting for the bowler ahead
   s.hdcp = cleanHdcp(raw.hdcp);
   // League-sheet checkpoints, so week-by-week history survives pasting a newer sheet.
   s.hdcpHistory = Array.isArray(raw.hdcpHistory) ? raw.hdcpHistory.filter((x) => x && /^\d{4}-\d{2}-\d{2}$/.test(x.asOf) && x.b).slice(-40) : [];
@@ -611,6 +612,7 @@ export default async function handler(req, res) {
       if (Array.isArray(body.customJar)) cur.customJar = cleanCustom(body.customJar);
       if (body.kidsMode !== undefined) cur.kidsMode = Boolean(body.kidsMode);
       if (body.kidsJar !== undefined) cur.kidsJar = Boolean(body.kidsJar);
+      if (body.strictTurns !== undefined) cur.strictTurns = Boolean(body.strictTurns);
       if (body.awardNames !== undefined) cur.awardNames = cleanAwards(body.awardNames);
       if (body.bigSplitPot !== undefined) cur.bigSplitPot = Boolean(body.bigSplitPot);
       if (body.jar && typeof body.jar === "object") {
@@ -651,7 +653,7 @@ export default async function handler(req, res) {
       const key = id + ":" + game;
       const prevLen = (normLive(parse(await redis.hget(K.live, key)) || []).r || []).length;
       // Turn order: a new ball only goes in for the bowler who's up, and only finishes their current frame.
-      if (rolls.length > prevLen) {
+      if (rolls.length > prevLen && (await getSettings()).strictTurns) {
         const meta = parse(await redis.get(K.liveMeta)), order = Array.isArray(meta.lineup) ? meta.lineup : [];
         if (order.includes(id)) {
           const liveAll = (await redis.hgetall(K.live)) || {}, tot = (await redis.hgetall(K.liveTot)) || {}, skip = ((meta.skip || {})[game]) || [];
