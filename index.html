@@ -518,6 +518,14 @@ nav.bnav .ldot{position:absolute;top:-1px;right:-9px;width:7px;height:7px;border
 .kseg{margin:10px 0}
 .ptag{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:.75rem}
 .kindseg{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}
+#burst{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden;display:flex;justify-content:center;align-items:flex-start;padding-top:calc(90px + env(safe-area-inset-top,0px))}
+.burstbox{background:var(--ink);color:var(--bg);border-radius:18px;padding:10px 22px;display:flex;flex-direction:column;align-items:center;box-shadow:0 12px 40px rgba(0,0,0,.3);animation:burstin .25s ease-out}
+.burstbox b{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;font-size:2.1rem;line-height:1}
+.burstbox.big{background:var(--red);color:#fff}
+.burstbox.big b{font-size:2.6rem}
+.burstbox small{font-weight:600;opacity:.85}
+@keyframes burstin{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.burstbox{animation:none}}
 </style>
 </head>
 <body>
@@ -809,7 +817,8 @@ function roll(n,mask,mk){
   r.push(n);L[r.length-1]=typeof mask==='number'?mask:null;M[r.length-1]=n===0?(mk||'m'):null;deckUp=new Set();
   setRolls(sel,lg,r,L,M);
   if(cheerBefore)kidCheer(cheerId,cheerBefore,r);
-  const fresh=autoJar(r,L,M).slice(before).filter(e=>amt(e.k)>0||(e.k==='bigSplitConv'&&S.bigSplitPot));
+  const freshAll=autoJar(r,L,M).slice(before);adultCheer(sel,nb,n,freshAll);
+  const fresh=freshAll.filter(e=>amt(e.k)>0||(e.k==='bigSplitConv'&&S.bigSplitPot));
   const done=scoreGame(r);
   if(done.complete&&done.total>=bigGame()&&amt('game200')>0)fresh.push({k:'game200'});
   if(fresh.length&&!S.kidsMode&&!isPractice())toast(fresh.map(e=>{const R=ruleOf(e.k);return `${R.short}! ${R.fine?'Pay':'Collect'} ${e.k==='bigSplitConv'&&S.bigSplitPot?'the jar':money(amt(e.k))}`}).join('  ·  ')+' (auto)');
@@ -1431,6 +1440,29 @@ function celebrate(lines){
   if(!reduce){const cols=['#FFC93D','#4F77FF','#FF5C6C','#43D68C','#F7F7FB'];for(let i=0;i<42;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'%';c.style.background=cols[i%cols.length];c.style.animationDelay=(Math.random()*.4)+'s';c.style.transform=`rotate(${Math.random()*360}deg)`;d.appendChild(c)}}
   document.body.appendChild(d);d.onclick=()=>d.remove();setTimeout(()=>{if(d.parentNode)d.remove()},2800);
 }
+// Grown-up cheers: a quick confetti burst and banner that never blocks the next tap.
+function burst(title,sub,big){
+  const old=document.getElementById('burst');if(old)old.remove();
+  const d=document.createElement('div');d.id='burst';d.setAttribute('role','status');
+  d.innerHTML=`<div class="burstbox${big?' big':''}"><b>${esc(title)}</b>${sub?`<small>${esc(sub)}</small>`:''}</div>`;
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){const cols=['#D92332','#171717','#FFFFFF','#1E7F46','#C5C5C5'];const n=big?48:28;for(let i=0;i<n;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'%';c.style.background=cols[i%cols.length];c.style.animationDelay=(Math.random()*.3)+'s';c.style.transform=`rotate(${Math.random()*360}deg)`;d.appendChild(c)}}
+  document.body.appendChild(d);setTimeout(()=>{if(d.parentNode)d.remove()},2400);
+}
+let cheers=(()=>{try{return localStorage.getItem('pc-cheers')!=='0'}catch(e){return true}})();
+function adultCheer(id,nb,n,events){
+  if(S.kidsMode||!cheers)return;
+  const ks=events.map(e=>e.k),who=nameOf(id);
+  if(ks.includes('bigSplitConv'))return burst('Big split picked up!',who,true);
+  if(ks.includes('splitConv'))return burst('Split picked up!',who,true);
+  if(nb.max===10&&n===10){
+    if(ks.includes('moreStrikes')||ks.includes('fourBagger'))return burst(ks.includes('fourBagger')?'Four-bagger!':'Still striking!',who,true);
+    if(ks.includes('triple'))return burst('Turkey!',who,true);
+    if(ks.includes('double'))return burst('Double!',who);
+    return burst('Strike!',who);
+  }
+  if(nb.max<10&&n===nb.max&&n>0)return burst('Spare!',who);
+}
 function kidSnap(id){const p=kidProfile(id);return {b:Object.fromEntries(Object.entries(p.badges).map(([k,v])=>[k,v.count])),pb:p.pb.game?p.pb.game.v:null,games:p.games}}
 function kidCheer(id,before,r){
   if(!S.kidsMode)return;
@@ -1746,7 +1778,7 @@ function vLive(){
   }
   h+=lanesBlock();
   h+=`<label class="autosw" style="margin:0 0 ${showScores?6:14}px"><input type="checkbox" id="scoreSw" ${showScores?'checked':''}> Track scores and frames (needed for Stats)</label>`;
-  if(showScores)h+=`<label class="autosw" style="margin:0 0 14px"><input type="checkbox" id="autoSw" ${auto?'checked':''}> Jump to whoever is up next after each frame</label>`;
+  if(showScores)h+=`<label class="autosw" style="margin:0 0 6px"><input type="checkbox" id="autoSw" ${auto?'checked':''}> Jump to whoever is up next after each frame</label><label class="autosw" style="margin:0 0 14px"><input type="checkbox" id="cheerSw" ${cheers?'checked':''}> Confetti for strikes, spares and split pickups</label>`;
   h+=lineupBlock();
   if(showScores){const t=curTurn(lg),any=LU().some(b=>getRolls(b.id,lg).length);
     h+=t?`<div class="upnow"><span>Up now: <b>${esc(nameOf(t.id))}</b>, frame ${t.frame+1}</span><span class="row" style="gap:12px">${padFor!==t.id?`<button class="btn" style="padding:8px 14px" data-frames="${t.id}" data-fg="${lg}">Score</button>`:''}<button class="linkbtn" data-skip="${t.id}" data-on="1">Skip ${esc(nameOf(t.id))} this game</button></span></div>`
@@ -2003,6 +2035,7 @@ function wire(){
   if($('undo'))$('undo').onclick=()=>{const r=getRolls(sel,lg);if(r.length){setRolls(sel,lg,r.slice(0,-1));render()}};
   if($('nextB'))$('nextB').onclick=()=>{advance();render()};
   if($('scoreSw'))$('scoreSw').onchange=e=>{showScores=e.target.checked;if(!showScores)padFor=null;try{localStorage.setItem('ch-scores',showScores?'1':'0')}catch(x){}render()};
+  if($('cheerSw'))$('cheerSw').onchange=e=>{cheers=e.target.checked;try{localStorage.setItem('pc-cheers',cheers?'1':'0')}catch(x){}};
   if($('autoSw'))$('autoSw').onchange=e=>{auto=e.target.checked;try{localStorage.setItem('pc-auto',auto?'1':'0')}catch(x){}render()};
   all('[data-tb]',inp=>{
     inp.onchange=()=>{
