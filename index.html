@@ -547,6 +547,10 @@ nav.bnav .ldot{position:absolute;top:-1px;right:-9px;width:7px;height:7px;border
 .tcnums small{font-size:.72rem;color:var(--muted)}
 .thist{margin:8px 0;font-size:.9rem}
 .tnm{display:flex;flex-direction:column;gap:6px}
+.fr.edf{cursor:pointer;background:transparent;border:0;border-left:1px solid var(--line);padding:0;font:inherit;color:inherit;text-align:inherit}
+.fr.edf:hover{background:var(--tealSoft)}
+.fr.editing{outline:2px solid var(--red);outline-offset:-2px;background:var(--rs,var(--redSoft))}
+.fedit{display:flex;flex-direction:column;gap:2px;margin-bottom:8px;padding:10px 12px;border-radius:12px;background:var(--rs,var(--redSoft))}
 </style>
 </head>
 <body>
@@ -830,6 +834,7 @@ function advance(){
   deckUp=new Set();const t=curTurn(lg);if(t){sel=padFor=t.id}
 }
 function roll(n,mask,mk){
+  if(fedit&&fedit.b===sel&&fedit.g===lg)return frameEditRoll(n,mask,mk);
   const r=getRolls(sel,lg).slice(),nb=nextBall(r);
   if(nb.done||n>nb.max)return;
   const cheerBefore=S.kidsMode?kidSnap(sel):null,cheerId=sel;
@@ -1649,13 +1654,30 @@ function totalsForm(){
 }
 // Where each roll's mark sits on the sheet: frame f, box p.
 function rollPos(r){const out=[];let i=0;for(let f=0;f<9&&i<r.length;f++){if(r[i]===10){out[i]={f,p:1};i++}else{out[i]={f,p:0};if(i+1<r.length)out[i+1]={f,p:1};i+=2}}for(let k=0;i<r.length;k++,i++)out[i]={f:9,p:k};return out}
-function sheet(sc,nb,small,r,L,M){
+// Fix one frame without undoing everything after it.
+let fedit=null;
+function frameBounds(r,f){let i=0;for(let k=0;k<f&&k<9&&i<r.length;k++)i+=r[i]===10?1:2;const s=i;if(f>=9)return {s,e:r.length};let e=s+(r[s]===10?1:2);return {s,e:Math.min(e,r.length)}}
+function startFrameEdit(b,g,f){const r=getRolls(b,g),L=getLeaves(b,g),M=getMarks(b,g),{s,e}=frameBounds(r,f);
+  fedit={b,g,f,pre:r.slice(0,s),preL:L.slice(0,s),preM:M.slice(0,s),tail:r.slice(e),tailL:L.slice(e,r.length),tailM:M.slice(e,r.length),t:[],tL:[],tM:[]}}
+function frameEditRoll(n,mask,mk){
+  const F=fedit,cur=F.pre.concat(F.t),nb=nextBall(cur);if(nb.done||n>nb.max)return;
+  F.t.push(n);F.tL.push(null);F.tM.push(n===0?(mk||'m'):null);
+  const nb2=nextBall(F.pre.concat(F.t));
+  if(!(nb2.done||nb2.frame!==F.f)){render();return}
+  // Frame finished: put the later frames back, keeping every ball that still fits.
+  let r=F.pre.concat(F.t),L=F.preL.concat(F.tL),M=F.preM.concat(F.tM),dropped=0;
+  for(let k=0;k<F.tail.length;k++){const q=nextBall(r);if(q.done||F.tail[k]>q.max){dropped=F.tail.length-k;break}r.push(F.tail[k]);L.push(F.tailL[k]??null);M.push(F.tailM[k]??null)}
+  const b=F.b,g=F.g,f=F.f;fedit=null;setRolls(b,g,r,L,M);
+  toast(dropped?`Frame ${f+1} fixed. ${dropped} later ball${dropped===1?'':'s'} no longer fit and were removed; re-enter them.`:`Frame ${f+1} fixed. Score updated.`);
+}
+function sheet(sc,nb,small,r,L,M,editB){
   const circ={},mk={};
   if(r&&M){const pos=rollPos(r);M.forEach((x,i)=>{if((x==='g'||x==='f')&&pos[i])mk[pos[i].f+':'+pos[i].p]=x==='g'?'G':'F'})}
   if(r&&L){const pos=rollPos(r);L.forEach((m,i)=>{if(typeof m==='number'&&r[i]<10&&nextBall(r.slice(0,i)).max===10&&isSplit(m)&&pos[i])circ[pos[i].f+':'+pos[i].p]=1})}
   return `<div class="frames${small?' small':''}">`+sc.frames.map((f,i)=>{
     const m=f.m.slice();while(m.length<(i===9?3:2))m.push('');
-    return `<div class="fr${nb&&!nb.done&&nb.frame===i?' cur':''}"><div class="no">${i+1}</div><div class="mk">${m.map((x,p)=>`<span class="${x==='X'?'x':x==='/'?'sp':''}">${(()=>{const y=mk[i+':'+p]||x;return circ[i+':'+p]?`<i class="splitmk">${y}</i>`:y})()}</span>`).join('')}</div><div class="cum">${f.c===null?'':f.c}</div></div>`;
+    const canEd=editB&&r&&f.m.length&&!(fedit&&fedit.f===i),tag=canEd?'button':'div',ed=fedit&&editB&&fedit.f===i;
+    return `<${tag} class="fr${nb&&!nb.done&&nb.frame===i&&!fedit?' cur':''}${ed?' editing':''}${canEd?' edf':''}"${canEd?` data-editf="${i}" aria-label="Edit frame ${i+1}"`:''}><div class="no">${i+1}</div><div class="mk">${m.map((x,p)=>`<span class="${x==='X'?'x':x==='/'?'sp':''}">${(()=>{const y=mk[i+':'+p]||x;return circ[i+':'+p]?`<i class="splitmk">${y}</i>`:y})()}</span>`).join('')}</div><div class="cum">${f.c===null?'':f.c}</div></${tag}>`;
   }).join('')+'</div>';
 }
 function availMask(r,L){const nb=nextBall(r);if(nb.done)return null;if(nb.max===10)return ALL_PINS;const p=L[r.length-1];return typeof p==='number'?p:null}
@@ -1716,7 +1738,9 @@ function card(b){
   else if(padFor===b.id){h+=`<div class="scorewrap">${scores}`;
     const r=getRolls(b.id,lg),L=getLeaves(b.id,lg),sc=scoreGame(r),nb=nextBall(r);
     const status=nb.done?`Game ${lg+1} final: ${sc.total}`:`Game ${lg+1}, frame ${nb.frame+1}, ball ${nb.ball+1}`+(nb.max<10?`. ${nb.max} standing`:'');
-    h+=`</div><div class="padwrap"><div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="muted">${status}</span><button class="linkbtn" id="closePad">Close frames</button></div>${sheet(sc,nb,false,r,L,getMarks(b.id,lg))}<div style="margin-top:10px">${(()=>{const t=curTurn(lg);
+    h+=`</div><div class="padwrap"><div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="muted">${status}${r.length&&!fedit?' · tap a frame to fix it':''}</span><button class="linkbtn" id="closePad">Close frames</button></div>${sheet(sc,nb,false,r,L,getMarks(b.id,lg),b.id)}<div style="margin-top:10px">${(()=>{const t=curTurn(lg);
+      if(fedit&&fedit.b===b.id&&fedit.g===lg){const cur=fedit.pre.concat(fedit.t),q=nextBall(cur);
+        return `<div class="fedit"><b>Fixing frame ${fedit.f+1}</b><span class="muted">${fedit.t.length?'Entered '+fedit.t.join(', ')+'. Next ball':'Enter ball 1'}${q.max<10?` (${q.max} standing)`:''}. Later frames stay as they are.</span></div>`+pad(q,cur).replace(/<div class="row" style="margin-top:10px[\s\S]*$/,'')+`<div class="row" style="margin-top:10px"><button class="btn ghost" id="cancelFE">Cancel</button></div>`}
       if(skipped(b.id,lg))return `<p class="waitturn">${esc(b.name)} is sitting out game ${lg+1}. <button class="linkbtn" data-skip="${b.id}" data-on="0">Bowl this game</button></p>`;
       if(S.strictTurns&&t&&t.id!==b.id&&!nb.done)return `<p class="waitturn">Waiting on <b>${esc(nameOf(t.id))}</b> to finish frame ${t.frame+1}.</p><div class="row" style="justify-content:space-between"><button class="btn ghost" id="undo" ${r.length?'':'disabled'}>Undo</button><button class="linkbtn" data-frames="${t.id}" data-fg="${lg}">Score ${esc(nameOf(t.id))}</button></div>`;
       return entry(nb,r,L)})()}</div></div>`;
@@ -2105,12 +2129,14 @@ function wire(){
   all('[data-g]',b=>b.onclick=()=>{lg=+b.dataset.g;deckUp=new Set();render()});
   if(pendingJump){const c=$('card-'+pendingJump);pendingJump=null;if(c)setTimeout(()=>c.scrollIntoView({behavior:'smooth',block:'start'}),60)}
   {const jb=root.querySelector('.jumpbar'),jo=jb&&jb.querySelector('.jump.on');if(jo)jb.scrollLeft=jo.offsetLeft-jb.clientWidth/2+jo.offsetWidth/2}
+  all('[data-editf]',b=>b.onclick=()=>{const id=padFor;if(!id)return;sel=id;startFrameEdit(id,lg,+b.dataset.editf);render()});
+  if($('cancelFE'))$('cancelFE').onclick=()=>{fedit=null;render()};
   all('[data-jartog]',b=>b.onclick=()=>{const id=b.dataset.jartog;jarOpen.has(id)?jarOpen.delete(id):jarOpen.add(id);try{localStorage.setItem('pc-jaropen',JSON.stringify([...jarOpen]))}catch(e){}render()});
-  all('[data-jump]',b=>b.onclick=()=>{const id=b.dataset.jump;if(showScores){padFor=sel=id;deckUp=new Set()}render();
+  all('[data-jump]',b=>b.onclick=()=>{const id=b.dataset.jump;fedit=null;if(showScores){padFor=sel=id;deckUp=new Set()}render();
     const c=$('card-'+id);if(c)c.scrollIntoView({behavior:'smooth',block:'start'});
     const j=root.querySelector('.jump.on');if(j)j.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})});
   all('[data-frames]',b=>b.onclick=()=>{lg=+b.dataset.fg;padFor=sel=b.dataset.frames;deckUp=new Set();render()});
-  if($('closePad'))$('closePad').onclick=()=>{padFor=null;deckUp=new Set();render()};
+  if($('closePad'))$('closePad').onclick=()=>{padFor=null;fedit=null;deckUp=new Set();render()};
   all('[data-pins]',b=>b.onclick=()=>roll(+b.dataset.pins,undefined,b.dataset.mk));
   all('[data-kdeck]',b=>b.onclick=()=>{kidDeck=b.dataset.kdeck==='1';deckUp=new Set();try{localStorage.setItem('pc-kiddeck',kidDeck?'1':'0')}catch(x){}render()});
   all('[data-deck]',b=>b.onclick=()=>{deck=b.dataset.deck==='1';deckUp=new Set();try{localStorage.setItem('ch-deck',deck?'1':'0')}catch(x){}render()});
