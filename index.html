@@ -551,6 +551,7 @@ nav.bnav .ldot{position:absolute;top:-1px;right:-9px;width:7px;height:7px;border
 .fr.edf:hover{background:var(--tealSoft)}
 .fr.editing{outline:2px solid var(--red);outline-offset:-2px;background:var(--rs,var(--redSoft))}
 .fedit{display:flex;flex-direction:column;gap:2px;margin-bottom:8px;padding:10px 12px;border-radius:12px;background:var(--rs,var(--redSoft))}
+.tsugg{display:flex;flex-direction:column;gap:6px;margin:12px 0;padding:12px 14px;border:1px dashed var(--line2);border-radius:14px;font-size:.92rem}
 </style>
 </head>
 <body>
@@ -1495,6 +1496,13 @@ function teamsBlock(){
   h+=`<div class="row" style="gap:8px;margin:10px 0;flex-wrap:wrap;align-items:center"><span class="muted">Teams:</span><div class="seg" role="group" aria-label="Number of teams">${[2,3,4].filter(k=>k<=lu.length).map(k=>`<button data-tn="${k}" aria-pressed="${N===k}">${k}</button>`).join('')}</div><button class="btn ghost" data-teven="1" style="padding:8px 12px">Make even teams</button>${teams.length?'<button class="linkbtn" data-tclear="1">Clear</button>':''}</div>`;
   h+=`<div class="tassign">${lu.map(b=>{const k=of(b.id),hd=hdNow(b.id);return `<div class="tarow"><span><b>${esc(b.name)}</b> ${mode==='hdcp'?`<small class="muted">${hd===null?'no hdcp':'hdcp '+hd}</small>`:''}</span><span class="tbtns">${Array.from({length:N},(_,i)=>`<button data-tset="${b.id}" data-ti="${i}" aria-pressed="${k===i}" aria-label="${esc(b.name)} to ${esc((teams[i]&&teams[i].name)||'Team '+(i+1))}">${i+1}</button>`).join('')}</span></div>`}).join('')}</div>`;
   if(teams.length>1){
+    // Suggested custom pins: what each team would need per game to match the strongest team, from scratch averages.
+    const known=lu.map(b=>avgOf(b.id).avg).filter(v=>v!==null),fb=known.length?Math.round(known.reduce((a,c)=>a+c,0)/known.length):150;
+    const exp=teams.map(t=>t.ids.reduce((a,id)=>{const v=avgOf(id).avg;return a+(v===null?fb:v)},0)),top=Math.max(...exp);
+    const sugg=exp.map(e=>Math.max(0,Math.round(top-e))),noAvg=lu.some(b=>avgOf(b.id).avg===null);
+    if(teams.every(t=>t.ids.length)){
+      h+=`<div class="tsugg"><b>Even it up with custom pins</b><span>${teams.map((t,i)=>`${esc(t.name)} averages about <b>${Math.round(exp[i])}</b> pins a game${sugg[i]?` → give <b>+${sugg[i]}</b>`:''}`).join('<br>')}</span><small class="muted">Based on each bowler’s scratch average${noAvg?` (${fb} used for anyone without one yet)`:''}. Straight totals, no handicap.</small><button class="btn ghost" data-tsuggest="${sugg.join(',')}" style="align-self:flex-start;padding:8px 14px">Use these pins</button></div>`;
+    }
     h+=`<div class="row" style="gap:8px;margin:12px 0 4px;align-items:center;flex-wrap:wrap"><span class="muted">Scoring:</span><div class="seg" role="group" aria-label="Team scoring">${[['hdcp','Handicap'],['scratch','Scratch'],['custom','Custom pins']].map(([k,l])=>`<button data-tmode="${k}" aria-pressed="${mode===k}">${l}</button>`).join('')}</div></div>`;
     h+=`<div class="tnames">${teams.map((t,i)=>`<div class="tnm"><label class="field">Team ${i+1} name<input type="text" maxlength="20" data-tname="${i}" value="${esc(t.name)}"></label>${mode==='custom'?`<label class="field">Pins per game<input type="number" inputmode="numeric" min="0" max="300" data-tbonus="${i}" value="${+t.bonus||0}"></label>`:''}</div>`).join('')}</div>`;
     const rows=teamTable(teams,gameScore,hdNow,mode),gl=leaders(rows,r=>r.games[lg].avg),sl=leaders(rows,r=>r.series);
@@ -2074,6 +2082,7 @@ function wire(){
     const nt=Array.from({length:N},(_,i)=>({name:(old[i]&&old[i].name)||'Team '+(i+1),ids:[]}));
     lu.forEach((id,i)=>{const r=Math.floor(i/N),k=i%N;nt[r%2?N-1-k:k].ids.push(id)});pushTeams(nt).then(()=>{openNotes.teams=true})});
   all('[data-tclear]',b=>b.onclick=()=>pushTeams([]));
+  all('[data-tsuggest]',b=>b.onclick=()=>{const v=b.dataset.tsuggest.split(',').map(Number),t=curTeams();t.forEach((tm,i)=>tm.bonus=v[i]||0);pushTeams(t,'custom')});
   all('[data-tmode]',b=>b.onclick=()=>pushTeams(curTeams(),b.dataset.tmode));
   all('[data-tbonus]',i=>i.onchange=()=>{const t=curTeams(),k=+i.dataset.tbonus;if(t[k]){t[k].bonus=Math.max(0,Math.min(300,Math.round(+i.value||0)));pushTeams(t)}});
   all('[data-tset]',b=>b.onclick=()=>{const id=b.dataset.tset,i=+b.dataset.ti,N=(S.live.teams&&S.live.teams.length)||teamN;
